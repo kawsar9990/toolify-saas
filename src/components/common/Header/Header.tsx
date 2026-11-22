@@ -18,7 +18,6 @@ import {
   X,
 } from "lucide-react";
 import Logo from "./Logo";
-import FavButton from "./FavButton";
 import MembershipButton from "./MembershipButton";
 import LangToggle from "@/components/language/LangToggle";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -30,7 +29,6 @@ export default function Header() {
   const [mounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [favCount] = useState(0);
 
 
   useEffect(() => {
@@ -64,8 +62,6 @@ export default function Header() {
 
 
 
-
-
   const navLinkClass = (href: string) =>
     `inline-flex h-9 w-28 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors duration-200 ${
       pathname === href
@@ -75,7 +71,7 @@ export default function Header() {
 
 
 
-  return (
+return (
     <>
       <header
         className={`sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
@@ -91,14 +87,13 @@ export default function Header() {
             <Link href="/" className={navLinkClass("/")}>
               <span className="truncate">{t("nav.home")}</span>
             </Link>
-            <Link href="/tools" className={navLinkClass("/tools")}>
+            <Link href="/all-tools" className={navLinkClass("/all-tools")}>
               <span className="truncate">{t("nav.tools")}</span>
             </Link>
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex xl:gap-3">
             <MembershipButton label={t("nav.membership")} />
-            <FavButton count={favCount} label={t("nav.favourites")} />
             <LangToggle />
             <ThemeToggle />
 
@@ -120,7 +115,6 @@ export default function Header() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <div className="hidden items-center gap-2 sm:flex">
-              <FavButton count={favCount} label={t("nav.favourites")} />
               <ThemeToggle />
             </div>
 
@@ -178,7 +172,7 @@ export default function Header() {
   }}
   className="fixed inset-x-0 top-16 z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-100 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900 lg:hidden"
 >
-<div className="mx-auto max-w-2xl space-y-4 px-4 py-4 pb-24 sm:px-6 md:pb-6">
+<div className="mx-auto max-w-2xl space-y-4 px-4 py-4 pb-15 sm:px-6 md:pb-6">
   <div className="hidden grid-cols-2 gap-2 md:grid">
     <Link
       href="/"
@@ -263,12 +257,11 @@ export default function Header() {
 
 
       <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-3">
           {(
             [
               { href: "/", icon: Home, label: t("nav.home") },
-              { href: "/tools", icon: LayoutGrid, label: t("nav.tools") },
-              { href: "/favourites", icon: Heart, label: t("nav.favourites") },
+              { href: "/all-tools", icon: LayoutGrid, label: t("nav.tools") },
               { href: "/login", icon: LogIn, label: t("nav.login") },
             ] as const
           ).map(({ href, icon: Icon, label }) => {

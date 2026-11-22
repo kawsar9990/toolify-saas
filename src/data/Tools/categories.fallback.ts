@@ -169,7 +169,7 @@ export const CATEGORY_CARDS_CONFIG: CategoryCardConfig[] = [
     fallbackTitle: {
       en: "Religious",
       bn: "রিলিজিয়াস",
-    },
+    }, 
     cardClass:
       "bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md shadow-emerald-600/20 dark:from-emerald-700 dark:to-teal-900",
     iconWrapClass: "bg-white/20 text-white",

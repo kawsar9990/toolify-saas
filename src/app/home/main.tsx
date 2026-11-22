@@ -7,6 +7,7 @@ import {
   CATEGORY_CARDS_CONFIG,
   FALLBACK_CATEGORIES_LOCALE,
 } from "@/data/Tools/categories.fallback";
+import { ALL_TOOLS } from "@/data/Tools/all-tools";
 import {
   formatCategoryCountLabel,
   getCategoryToolCount,
@@ -15,15 +16,13 @@ import type { SupportedLang, ToolCatalogEntry } from "@/types/tool-categories";
 
 const NS = "toolcategory";
 
-const EMPTY_TOOLS: ToolCatalogEntry[] = [];
-
 interface HomeCategoryGridProps {
-  tools?: ToolCatalogEntry[];
+  tools?: typeof ALL_TOOLS;
   limit?: number;
 }
 
 export default function HomeCategoryGrid({
-  tools = EMPTY_TOOLS,
+  tools = ALL_TOOLS,
   limit,
 }: HomeCategoryGridProps) {
   const { text, lang } = useAppTranslation(NS);
@@ -52,7 +51,10 @@ export default function HomeCategoryGrid({
               localeFallback.items[item.id].title
             );
 
-            const count = getCategoryToolCount(tools, item.slug);
+            const count = getCategoryToolCount(
+              tools as unknown as ToolCatalogEntry[],
+              item.slug
+            );
             const countLabel = formatCategoryCountLabel(
               count,
               activeLang,

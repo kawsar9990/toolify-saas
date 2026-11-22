@@ -3,19 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { useEffect } from "react";
-import { useLayout } from "@/context/LayoutContext";
 import { Badge } from "@/components/ui/badge";
 import { Home, ArrowLeft, AlertCircle } from "lucide-react";
+import HideShellLayout from "@/components/layout/HideShellLayout";
 
 export default function NotFound() {
   const router = useRouter();
-  const { setHideLayout } = useLayout();
 
-  useEffect(() => {
-    setHideLayout(true);
-    return () => setHideLayout(false);
-  }, [setHideLayout]);
 
   return (
     <section className="h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-background text-foreground">
@@ -103,6 +97,8 @@ export default function NotFound() {
           <span className="font-semibold text-foreground">Kawsar Ahmed</span>
         </motion.p>
       </motion.div>
+
+      <HideShellLayout />
     </section>
   );
 }
