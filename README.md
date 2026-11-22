@@ -1,6 +1,6 @@
-# 🚀 eToolify
+# 🚀 Toolify
 
-eToolify is a modern multi-tool web application designed to provide useful online tools in one place. Whether you need productivity tools, utility tools, converters, generators, or everyday web solutions, eToolify aims to make your tasks faster and easier.
+Toolify is a modern multi-tool web application designed to provide useful online tools in one place. Whether you need productivity tools, utility tools, converters, generators, or everyday web solutions, eToolify aims to make your tasks faster and easier.
 
 
 <p align="center">
