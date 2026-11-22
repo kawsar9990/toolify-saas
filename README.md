@@ -1,36 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 eToolify
 
-## Getting Started
+eToolify is a modern multi-tool web application designed to provide useful online tools in one place. Whether you need productivity tools, utility tools, converters, generators, or everyday web solutions, eToolify aims to make your tasks faster and easier.
 
-First, run the development server:
+
+<p align="center">
+  <img
+    src="https://res.cloudinary.com/dkmzakgx2/image/upload/v1795367951/github-banner_zi2gma.jpg"
+    alt="eToolify Banner"
+    width="100%"
+  />
+</p>
+
+
+## 🌐 Live Demo
+
+👉 Website(1): https://toolify-saas.netlify.app
+👉 Website(1): https://toolify-saas.vercel.app
+
+---
+
+## 👨‍💻 Founder & Creator
+
+**Kawsar Ahmed**
+
+Software Engineer & Full Stack Developer
+
+Founder of eToolify
+
+- 🌍 Portfolio: https://kawsar9990.netlify.app
+- 📧 Email: kawsar158464@gmail.com
+- 💬 WhatsApp: +8801602084187
+- 👍 Facebook: https://www.facebook.com/programming.kawsar
+- 🐙 GitHub: https://github.com/kawsar9990
+
+---
+
+## ✨ Features
+
+- ⚡ Fast & Modern UI
+- 🌙 Dark / Light Mode
+- 🌐 Multi-language Support
+- 📱 Fully Responsive Design
+- 🔒 Secure & Privacy Focused
+- 🧰 Multiple Useful Tools in One Platform
+- 🚀 Optimized Performance
+- 💻 Cross-Platform Compatibility
+
+---
+
+## 🛠️ Built With
+
+### Frontend
+
+- Next.js 15
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+
+
+### Backend
+
+- Next.js API Routes
+- Supabase
+
+### Deployment
+
+- Vercel
+- Netlify
+
+---
+
+## 📦 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kawsar9990/toolify-saas
+```
+
+Go to project directory:
+
+```bash
+cd etoolify
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📂 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+etoolify/
+├── app/
+├── components/
+├── hooks/
+├── lib/
+├── messages/
+├── public/
+├── services/
+├── types/
+├── middleware.ts
+└── next.config.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Mission
 
-## Deploy on Vercel
+Our mission is to provide high-quality online tools that are fast, reliable, and accessible to everyone. eToolify is built with a focus on simplicity, productivity, and user experience.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔮 Future Plans
+
+- AI-powered tools
+- More converters
+- SEO utilities
+- Developer tools
+- Image & PDF tools
+- Advanced productivity features
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+Feel free to fork the project, open issues, and submit pull requests.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## ❤️ Support
+
+If you like this project, please give it a ⭐ on GitHub and share it with others.
+
+---
+
+### Made with ❤️ by Kawsar Ahmed

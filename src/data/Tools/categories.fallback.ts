@@ -17,6 +17,10 @@ import type {
   CategoriesLocaleContent,
 } from "@/types/tool-categories";
 
+
+export type SupportedLang = "en" | "bn";
+
+
 export const CATEGORY_CARDS_CONFIG: CategoryCardConfig[] = [
   {
     id: "calculation-converter",

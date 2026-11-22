@@ -69,7 +69,7 @@ export default function AllToolsClient({ tools }: AllToolsClientProps) {
   const searchPlaceholder =
     activeLang === "bn"
       ? "যেকোনো টুল খুঁজুন (যেমন: ক্যালকুলেটর, calculator)..."
-      : "Search any tool (e.g. Calculator, ক্যালকুলেটর)...";
+      : "Search any tool (e.g. Calculator, Qr Code)...";
   const emptyText =
     activeLang === "bn"
       ? "আপনার খোঁজা নামের সাথে কোনো টুল মেলেনি।"

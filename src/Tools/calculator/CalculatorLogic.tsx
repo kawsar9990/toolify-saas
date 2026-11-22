@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 
 export type Operator = "+" | "-" | "*" | "/";
@@ -27,17 +28,13 @@ function calculateOperation(
   switch (op) {
     case "+":
       return a + b;
-
     case "-":
       return a - b;
-
     case "*":
       return a * b;
-
     case "/":
       if (b === 0) return null;
       return a / b;
-
     default:
       return b;
   }
@@ -62,9 +59,8 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
   const [displayValue, setDisplayValue] = useState<string>("0");
   const [storedValue, setStoredValue] = useState<number | null>(null);
   const [operator, setOperator] = useState<Operator | null>(null);
-  const [waitingForNewInput, setWaitingForNewInput] =
-    useState<boolean>(false);
-  const [lastExpression, setLastExpression] = useState<string>("");
+  const [waitingForNewInput, setWaitingForNewInput] = useState(false);
+  const [lastExpression, setLastExpression] = useState("");
 
   const handleBackClick = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {
@@ -77,15 +73,15 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
   const isErrorState =
     displayValue === "Cannot divide by 0" || displayValue === "Error";
 
-  const handleClearAll = () => {
+  const handleClearAll = useCallback(() => {
     setDisplayValue("0");
     setStoredValue(null);
     setOperator(null);
     setWaitingForNewInput(false);
     setLastExpression("");
-  };
+  }, []);
 
-  const handleDelete = () => {
+  const handleDelete = useCallback(() => {
     if (isErrorState) {
       handleClearAll();
       return;
@@ -102,21 +98,12 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
     } else {
       setDisplayValue((prev) => prev.slice(0, -1));
     }
-  };
+  }, [displayValue, waitingForNewInput, isErrorState, handleClearAll]);
 
-  const handleDigitOrDoubleZero = (
+  const handleDigitOrDoubleZero = useCallback((
     token:
-      | "0"
-      | "00"
-      | "1"
-      | "2"
-      | "3"
-      | "4"
-      | "5"
-      | "6"
-      | "7"
-      | "8"
-      | "9"
+      | "0" | "00" | "1" | "2" | "3" | "4"
+      | "5" | "6" | "7" | "8" | "9"
   ) => {
     if (isErrorState || waitingForNewInput) {
       const nextVal = token === "00" ? "0" : token;
@@ -135,9 +122,9 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
     if (displayValue.replace(/[^0-9]/g, "").length >= 14) return;
 
     setDisplayValue((prev) => `${prev}${token}`);
-  };
+  }, [displayValue, isErrorState, waitingForNewInput]);
 
-  const handleDecimal = () => {
+  const handleDecimal = useCallback(() => {
     if (isErrorState || waitingForNewInput) {
       setDisplayValue("0.");
       setWaitingForNewInput(false);
@@ -148,9 +135,9 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
     if (!displayValue.includes(".")) {
       setDisplayValue((prev) => `${prev}.`);
     }
-  };
+  }, [displayValue, isErrorState, waitingForNewInput]);
 
-  const handleOperator = (nextOp: Operator) => {
+  const handleOperator = useCallback((nextOp: Operator) => {
     if (isErrorState) return;
 
     const currentNum = parseFloat(displayValue);
@@ -184,9 +171,9 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
 
     setOperator(nextOp);
     setWaitingForNewInput(true);
-  };
+  }, [displayValue, storedValue, operator, waitingForNewInput, isErrorState]);
 
-  const handleEquals = () => {
+  const handleEquals = useCallback(() => {
     if (isErrorState || operator === null || storedValue === null) {
       return;
     }
@@ -210,14 +197,87 @@ export function useCalculator(backHref = "/categories/calculation-converter") {
     if (computed === null) {
       setDisplayValue("Cannot divide by 0");
     } else {
-      const cleaned = cleanResult(computed);
-      setDisplayValue(cleaned);
+      setDisplayValue(cleanResult(computed));
     }
 
     setStoredValue(null);
     setOperator(null);
     setWaitingForNewInput(true);
-  };
+  }, [displayValue, operator, storedValue, isErrorState]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+
+
+      if (
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.isContentEditable ||
+        (target?.tagName === "SELECT")
+      ) {
+        return;
+      }
+
+      const key = event.key;
+
+      if (/^[0-9]$/.test(key)) {
+        event.preventDefault();
+        handleDigitOrDoubleZero(key as
+          | "0" | "1" | "2" | "3" | "4"
+          | "5" | "6" | "7" | "8" | "9");
+        return;
+      }
+
+      switch (key) {
+        case "+":
+        case "-":
+        case "*":
+        case "/":
+          event.preventDefault();
+          handleOperator(key as Operator);
+          break;
+
+        case "Enter":
+        case "=":
+          event.preventDefault();
+          handleEquals();
+          break;
+
+        case "Backspace":
+          event.preventDefault();
+          handleDelete();
+          break;
+
+        case "Escape":
+          event.preventDefault();
+          handleClearAll();
+          break;
+
+        case ".":
+        case ",":
+          event.preventDefault();
+          handleDecimal();
+          break;
+
+        default:
+          break;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [
+    handleDigitOrDoubleZero,
+    handleOperator,
+    handleEquals,
+    handleDelete,
+    handleClearAll,
+    handleDecimal,
+  ]);
 
   const formattedDisplay = useMemo(
     () => formatNumberDisplay(displayValue),
