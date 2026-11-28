@@ -190,7 +190,7 @@ async function sendOtpEmailViaBrevo(toEmail: string, otp: string, name: string) 
 
 // otp controll
 export async function getSignupOtpEnabled(): Promise<boolean> {
-  return false;
+  return true;
 }
 
 export interface RequestSignupOtpInput {

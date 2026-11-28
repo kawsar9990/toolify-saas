@@ -7,7 +7,10 @@ export async function GET(request: Request) {
   const origin = process.env.SITE_URL || requestOrigin;
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/";
-  const safeNext = next.startsWith("/") ? next : "/";
+  const safeNext =
+  next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
+    ? next
+    : "/";
 
   if (code) {
     const cookieStore = await cookies();
@@ -28,10 +31,21 @@ export async function GET(request: Request) {
       }
     );
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      return NextResponse.redirect(`${origin}${safeNext}`);
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (!error) {
+  const target = new URL(safeNext, origin).toString();
+  const safeTarget = JSON.stringify(target).replace(/</g, "\\u003c");
+
+  return new NextResponse(
+    `<!doctype html><script>window.location.replace(${safeTarget})</script>`,
+    {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
     }
+  );
+}
   }
 
   return NextResponse.redirect(`${origin}/login?error=oauth_callback_failed`);

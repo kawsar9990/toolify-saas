@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import AuthBlockedScreen, { type AuthBlockState }  from "@/app/(auth)/blockdeviceview/BlockedDeviceView";
 import { getDeviceBlockState } from "@/app/actions/auth-block-state";
+import AuthFormSkeleton from "../skeleton/AuthFormSkeleton";
 
 export default function AuthBlockGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,6 +25,7 @@ export default function AuthBlockGate({ children }: { children: React.ReactNode 
 
     const onBlocked = (e: Event) => {
       setBlock((e as CustomEvent<AuthBlockState>).detail);
+      setChecked(true);
     };
     window.addEventListener("auth:blocked", onBlocked);
 
@@ -34,7 +36,7 @@ export default function AuthBlockGate({ children }: { children: React.ReactNode 
   }, []);
 
   if (pathname !== "/login" && pathname !== "/signup") return <>{children}</>;
-  if (!checked) return null;
+  if (!checked) return <AuthFormSkeleton />;
   if (block) return <AuthBlockedScreen block={block} />;
   return <>{children}</>;
 }

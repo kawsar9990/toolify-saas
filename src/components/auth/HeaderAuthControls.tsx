@@ -272,11 +272,11 @@ export default function HeaderAuthControls({
     if (loading || user) return null;
 
     return (
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid w-full grid-cols-2 gap-3">
         <Link
           href="/login"
           onClick={onNavigate}
-          className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gray-300 px-3 text-sm font-semibold text-gray-800 transition-colors dark:border-gray-600 dark:text-gray-100"
+          className="flex h-11 w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gray-300 px-3 text-sm font-semibold text-gray-800 transition-colors dark:border-gray-600 dark:text-gray-100"
         >
           <LogIn size={16} className="shrink-0" />
           <span className="truncate">{t("nav.login")}</span>
@@ -284,7 +284,7 @@ export default function HeaderAuthControls({
         <Link
           href="/signup"
           onClick={onNavigate}
-          className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-3 text-sm font-semibold text-white transition-colors"
+          className="flex h-11 w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-3 text-sm font-semibold text-white transition-colors"
         >
           <UserPlus size={16} className="shrink-0" />
           <span className="truncate">{t("nav.signup")}</span>
