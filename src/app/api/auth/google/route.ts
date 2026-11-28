@@ -4,7 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 import { checkIpBlockStatus } from "@/app/actions/auth-guard";
 
 export async function GET(request: Request) {
-  const { origin } = new URL(request.url);
+ const origin = process.env.SITE_URL || new URL(request.url).origin;
 
   const ipStatus = await checkIpBlockStatus();
   if (ipStatus.blocked) {
