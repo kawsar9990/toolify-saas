@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Home, ArrowLeft, AlertCircle } from "lucide-react";
-import HideShellLayout from "@/components/layout/HideShellLayout";
 
 export default function NotFound() {
   const router = useRouter();
 
 
   return (
-    <section className="h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-background text-foreground">
+    <section data-hide-shell="true"
+    className="h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-background text-foreground">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -98,7 +98,6 @@ export default function NotFound() {
         </motion.p>
       </motion.div>
 
-      <HideShellLayout />
     </section>
   );
 }

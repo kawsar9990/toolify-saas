@@ -29,5 +29,7 @@ export const FALLBACK_SHOWCASE: ShowcaseContent = {
       "Make a Toolify account, try every tool, and pick a plan only if you want to keep going.",
     ctaLabel: "Create free account",
     ctaHref: "/signup",
+    authenticatedCtaLabel: "All Tools",
+    authenticatedCtaHref: "/all-tools",
   },
 };

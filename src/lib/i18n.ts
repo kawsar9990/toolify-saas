@@ -23,7 +23,20 @@ import entoolslid from "../locales/en/toolSlider.json";
 import bntoolslid from "../locales/bn/toolSlider.json";
 import entoolcategory from "../locales/en/tool-categories.json";
 import bntoolcategory from "../locales/bn/tool-categories.json";
-
+import enauth from "../locales/en/auth/auth.json";
+import bnauth from "../locales/bn/auth/auth.json";
+import ensignupone from "../locales/en/auth/signup-step-one.json";
+import bnsignupone from "../locales/bn/auth/signup-step-one.json";
+import ensignuptwo from "../locales/en/auth/signup-step-two.json";
+import bnsignuptwo from "../locales/bn/auth/signup-step-two.json";
+import ensignupOtp from "../locales/en/auth/signup-otp.json";
+import bnsignupOtp from "../locales/bn/auth/signup-otp.json";
+import enauthblock from "../locales/en/auth/auth-blocked.json";
+import bnauthblock from "../locales/bn/auth/auth-blocked.json";
+import enlogin from "../locales/en/auth/login.json";
+import bnlogin from "../locales/bn/auth/login.json";
+import encontact from "../locales/en/contact.json";
+import bncontact from "../locales/bn/contact.json";
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
@@ -41,6 +54,13 @@ if (!i18n.isInitialized) {
         showus: enshowus,
         toolslider: entoolslid,
         toolcategory: entoolcategory,
+        auth: enauth,
+        signupone: ensignupone,
+        signuptwo: ensignuptwo,
+        signupOtp: ensignupOtp,
+        authblock: enauthblock,
+        login: enlogin,
+        contact: encontact,
       },
       bn: {
         translation: bnCommon,
@@ -55,10 +75,20 @@ if (!i18n.isInitialized) {
         showus: bnshowus,
         toolslider: bntoolslid,
         toolcategory: bntoolcategory,
+        auth: bnauth,
+        signupone: bnsignupone,
+        signuptwo: bnsignuptwo,
+        signupOtp: bnsignupOtp,
+        authblock: bnauthblock,
+        login: bnlogin,
+        contact: bncontact
       },
     },
     defaultNS: "translation",
-    ns: ["translation", "common", "faq", "toolslider", "toolcategory", "cookiepolicy", "privacypolicy", "terms", "refundpolicy", "about", "showus"],
+    ns: ["translation", "common", "faq", "toolslider", "toolcategory",
+       "cookiepolicy", "privacypolicy", "terms", "refundpolicy", "about",
+        "showus", "auth", "signupone", "signuptwo", "signupOtp",
+        "authblock", "login", "contact"],
     lng: "en",
     fallbackLng: "en",
     interpolation: {

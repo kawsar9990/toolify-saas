@@ -1,0 +1,30 @@
+{
+  "title": "অতিরিক্ত তথ্য",
+  "subtitleOtpEnabled": "OTP ভেরিফিকেশনের আগে আপনার প্রোফাইল তথ্য ও রোবট যাচাই সম্পন্ন করুন।",
+  "subtitleOtpDisabled": "অ্যাকাউন্ট তৈরি করতে আপনার প্রোফাইল তথ্য ও রোবট যাচাই সম্পন্ন করুন।",
+  "fields": {
+    "genderLabel": "লিঙ্গ *",
+    "genderOptions": {
+      "placeholder": "লিঙ্গ নির্বাচন করুন",
+      "male": "পুরুষ",
+      "female": "মহিলা",
+      "other": "অন্যান্য"
+    },
+    "nationalityLabel": "জাতীয়তা *",
+    "nationalityPlaceholder": "যেমন: বাংলাদেশী"
+  },
+  "actions": {
+    "backToStepOne": "ধাপ ১-এ ফিরে যান",
+    "submitOtp": "OTP পাঠান ও এগিয়ে যান",
+    "submitCreateAccount": "অ্যাকাউন্ট তৈরি করুন",
+    "submittingOtp": "OTP পাঠানো হচ্ছে...",
+    "submittingCreateAccount": "অ্যাকাউন্ট তৈরি হচ্ছে..."
+  },
+  "errors": {
+    "genderRequired": "অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।",
+    "nationalityRequired": "জাতীয়তা আবশ্যক।",
+    "recaptchaExpired": "reCAPTCHA-এর মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার যাচাই করুন।",
+    "recaptchaError": "reCAPTCHA-তে সমস্যা হয়েছে। অনুগ্রহ করে রিফ্রেশ করুন বা আবার চেষ্টা করুন।",
+    "missingRecaptchaSiteKey": "এনভায়রনমেন্টে NEXT_PUBLIC_RECAPTCHA_SITE_KEY পাওয়া যায়নি।"
+  }
+}

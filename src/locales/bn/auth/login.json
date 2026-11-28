@@ -1,0 +1,27 @@
+{
+  "title": "লগ ইন",
+  "subtitle": "Toolify ব্যবহার চালিয়ে যেতে আপনার তথ্য দিন।",
+  "fields": {
+    "emailLabel": "ইমেইল *",
+    "emailPlaceholder": "Enter Your Email..",
+    "passwordLabel": "পাসওয়ার্ড *",
+    "passwordPlaceholder": "Enter Your password..",
+    "rememberMe": "আমাকে মনে রাখুন",
+    "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?"
+  },
+  "actions": {
+    "submitIdle": "লগ ইন",
+    "submitLoading": "লগ ইন হচ্ছে...",
+    "dividerOr": "অথবা",
+    "googleContinue": "Google দিয়ে চালিয়ে যান",
+    "newHerePrefix": "এখানে নতুন?",
+    "createAccountLink": "একটি ফ্রি অ্যাকাউন্ট তৈরি করুন",
+    "showEmailAria": "ইমেইল দেখুন",
+    "hideEmailAria": "ইমেইল লুকান",
+    "showPasswordAria": "পাসওয়ার্ড দেখুন",
+    "hidePasswordAria": "পাসওয়ার্ড লুকান"
+  },
+  "errors": {
+    "missingTurnstileSiteKey": "এনভায়রনমেন্টে NEXT_PUBLIC_TURNSTILE_SITE_KEY পাওয়া যায়নি।"
+  }
+}

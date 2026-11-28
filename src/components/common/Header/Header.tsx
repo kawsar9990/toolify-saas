@@ -9,15 +9,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Home,
   LayoutGrid,
-  LogIn,
-  UserPlus,
-  Heart,
   Crown,
-  User,
   Menu,
   X,
 } from "lucide-react";
 import Logo from "./Logo";
+import HeaderAuthControls from "@/components/auth/HeaderAuthControls";
 import MembershipButton from "./MembershipButton";
 import LangToggle from "@/components/language/LangToggle";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -74,9 +71,9 @@ export default function Header() {
 return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`app-shell-header sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? "border-transparent bg-white/85 shadow-lg shadow-black/5 backdrop-blur-md dark:bg-gray-900/85 dark:shadow-black/40"
+            ? "border-transparent bg-white shadow-lg shadow-black/5 dark:bg-gray-900 dark:shadow-black/40"
             : "border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900"
         }`}
       >
@@ -99,18 +96,7 @@ return (
 
             <span className="mx-0.5 h-6 w-px shrink-0 bg-gray-200 dark:bg-gray-700" />
 
-            <Link
-              href="/login"
-              className="inline-flex h-9 w-24 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-gray-300 px-3 text-xs font-semibold text-gray-800 transition-colors duration-200 hover:border-indigo-500 hover:text-indigo-600 dark:border-gray-600 dark:text-gray-100 dark:hover:border-indigo-400 dark:hover:text-indigo-400 xl:h-10 xl:w-28 xl:text-sm"
-            >
-              <span className="truncate">{t("nav.login")}</span>
-            </Link>
-            <Link
-              href="/signup"
-              className="inline-flex h-9 w-24 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-indigo-600 px-3 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 transition-colors duration-200 hover:bg-indigo-700 xl:h-10 xl:w-28 xl:text-sm"
-            >
-              <span className="truncate">{t("nav.signup")}</span>
-            </Link>
+            <HeaderAuthControls slot="desktop" />
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
@@ -128,14 +114,7 @@ return (
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
 
-            <Link
-              href="/login"
-              onClick={() => setOpen(false)}
-              aria-label={t("nav.profile")}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white shadow-md transition active:scale-95"
-            >
-              <User size={18} />
-            </Link>
+            <HeaderAuthControls slot="mobile-top" onNavigate={() => setOpen(false)} />
           </div>
         </div>
       </header>
@@ -214,22 +193,7 @@ return (
 
 
 <div className="grid grid-cols-2 gap-3">
-  <Link
-    href="/login"
-    onClick={() => setOpen(false)}
-    className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gray-300 px-3 text-sm font-semibold text-gray-800 transition-colors dark:border-gray-600 dark:text-gray-100"
-  >
-    <LogIn size={16} className="shrink-0" />
-    <span className="truncate">{t("nav.login")}</span>
-  </Link>
-  <Link
-    href="/signup"
-    onClick={() => setOpen(false)}
-    className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-3 text-sm font-semibold text-white transition-colors"
-  >
-    <UserPlus size={16} className="shrink-0" />
-    <span className="truncate">{t("nav.signup")}</span>
-  </Link>
+ <HeaderAuthControls slot="mobile-drawer" onNavigate={() => setOpen(false)} />
 </div>
 
 <div className="flex h-12 items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 dark:bg-gray-800/60">
@@ -256,13 +220,12 @@ return (
 </AnimatePresence>
 
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
+      <nav className="app-shell-header fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
         <ul className="grid grid-cols-3">
           {(
             [
               { href: "/", icon: Home, label: t("nav.home") },
               { href: "/all-tools", icon: LayoutGrid, label: t("nav.tools") },
-              { href: "/login", icon: LogIn, label: t("nav.login") },
             ] as const
           ).map(({ href, icon: Icon, label }) => {
             const isActive = pathname === href;
@@ -289,6 +252,10 @@ return (
               </li>
             );
           })}
+          <HeaderAuthControls
+            slot="mobile-bottom"
+            onNavigate={() => setOpen(false)}
+          />
         </ul>
       </nav>
     </>

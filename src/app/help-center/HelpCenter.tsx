@@ -112,7 +112,7 @@ export default function HelpCenter() {
   
 return (
     <main className="min-h-screen pb-24 pt-10 md:pb-16">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <motion.section
           initial={{ opacity: 0, y: 14 }}

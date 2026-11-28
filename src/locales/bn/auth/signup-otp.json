@@ -1,0 +1,24 @@
+{
+  "title": "আপনার Gmail OTP যাচাই করুন",
+  "labels": {
+    "emailSentPrefix": "পাঠানো ৬ সংখ্যার ভেরিফিকেশন কোডটি লিখুন—",
+    "emailFallback": "আপনার ইমেইল",
+    "emailSentSuffix": "।",
+    "expiresInLabel": "মেয়াদ শেষ হবে:",
+    "expiredLabel": "মেয়াদ শেষ:",
+    "didNotReceivePrefix": "কোড পাননি?",
+    "resendAvailableInPrefix": "আবার পাঠানো যাবে"
+  },
+  "actions": {
+    "backToStepTwo": "ধাপ ২-এ ফিরে যান",
+    "verifyButton": "যাচাই করুন ও অ্যাকাউন্ট তৈরি করুন",
+    "verifyingButton": "যাচাই ও রিডাইরেক্ট হচ্ছে...",
+    "resendOtp": "আবার OTP পাঠান",
+    "resendingOtp": "OTP পাঠানো হচ্ছে..."
+  },
+  "errors": {
+    "otpExpiredManual": "এই OTP-এর মেয়াদ শেষ হয়ে গেছে। নতুন কোড পেতে 'আবার OTP পাঠান' ক্লিক করুন।",
+    "otpIncompleteManual": "অনুগ্রহ করে সম্পূর্ণ ৬ সংখ্যার OTP কোড লিখুন।",
+    "otpExpiredBanner": "OTP-এর মেয়াদ শেষ (০২:০০)। নতুন কোডের জন্য অনুরোধ করুন।"
+  }
+}

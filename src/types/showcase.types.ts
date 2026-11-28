@@ -25,6 +25,8 @@ export interface PromoCtaBannerData {
   description: string;
   ctaLabel: string;
   ctaHref: string;
+  authenticatedCtaLabel: string;
+  authenticatedCtaHref: string;
 }
 
 export interface ShowcaseContent {

@@ -1,22 +1,21 @@
 "use client";
 
 import { Suspense } from "react";
-import { useLayout } from "@/context/LayoutContext";
+import { usePathname } from "next/navigation";
 import Header from "@/components/common/Header/Header";
 import Footer from "@/components/common/Footer/Footer";
 import ScrollToTop from "../Scroll/ScrollToTop";
 
 
 function ClientLayoutContent({ children }: {children: React.ReactNode}) {
-
-const { hideLayout } = useLayout();
+const pathname = usePathname();
 
 return(
 <>
 <ScrollToTop />
-{!hideLayout && <Header />}
-<main>{children}</main>
-{!hideLayout && <Footer />}
+<Header />
+<main key={pathname}>{children}</main>
+<Footer />
 </>
 )
 }

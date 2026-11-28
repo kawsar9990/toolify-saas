@@ -24,6 +24,8 @@
     "title": "আপনার প্রথম মাস একদম ফ্রি।",
     "description": "Toolify অ্যাকাউন্ট তৈরি করুন, প্রতিটি টুল ব্যবহার করে দেখুন এবং চালিয়ে যেতে চাইলে তবেই প্ল্যান বেছে নিন।",
     "ctaLabel": "ফ্রি অ্যাকাউন্ট তৈরি করুন",
-    "ctaHref": "/signup"
+    "ctaHref": "/signup",
+    "authenticatedCtaLabel": "সব টুলস",
+    "authenticatedCtaHref": "/all-tools"
   }
 }

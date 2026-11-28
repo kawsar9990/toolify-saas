@@ -5,6 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 
+main:has([data-hide-shell="true"]) ~ .app-shell-footer,
+body:has(main [data-hide-shell="true"]) .app-shell-header {
+  display: none !important;
+}
+
+
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;

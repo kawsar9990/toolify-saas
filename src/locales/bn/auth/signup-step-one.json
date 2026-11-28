@@ -1,0 +1,40 @@
+{
+  "title": "আপনার অ্যাকাউন্ট তৈরি করুন",
+  "subtitle": "আপনার মৌলিক অ্যাকাউন্ট তথ্য দিয়ে Toolify ব্যবহার শুরু করুন।",
+  "fields": {
+    "firstNameLabel": "নামের প্রথম অংশ *",
+    "firstNamePlaceholder": "নামের প্রথম অংশ লিখুন..",
+    "lastNameLabel": "নামের শেষ অংশ *",
+    "lastNamePlaceholder": "নামের শেষ অংশ লিখুন..",
+    "emailLabel": "ইমেইল *",
+    "emailPlaceholder": "আপনার ইমেইল লিখুন..",
+    "phoneLabel": "ফোন নম্বর *",
+    "phonePlaceholder": "আপনার মোবাইল নম্বর লিখুন..",
+    "passwordLabel": "পাসওয়ার্ড তৈরি করুন *",
+    "passwordPlaceholder": "কমপক্ষে ৮ অক্ষর (A-z, 0-9)",
+    "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন *",
+    "confirmPasswordPlaceholder": "পাসওয়ার্ড আবার লিখুন"
+  },
+  "actions": {
+    "submitReady": "সাইন আপ",
+    "submitCaptchaRequired": "এগিয়ে যেতে ক্যাপচা সম্পন্ন করুন",
+    "dividerOr": "অথবা",
+    "googleContinue": "Google দিয়ে চালিয়ে যান",
+    "googleRedirecting": "Google-এ রিডাইরেক্ট হচ্ছে...",
+    "alreadyHaveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
+    "logInLink": "লগ ইন",
+    "showPasswordAria": "পাসওয়ার্ড দেখুন",
+    "hidePasswordAria": "পাসওয়ার্ড লুকান",
+    "showConfirmPasswordAria": "কনফার্ম পাসওয়ার্ড দেখুন",
+    "hideConfirmPasswordAria": "কনফার্ম পাসওয়ার্ড লুকান"
+  },
+  "errors": {
+    "firstNameRequired": "নামের প্রথম অংশ আবশ্যক।",
+    "lastNameRequired": "নামের শেষ অংশ আবশ্যক।",
+    "confirmPasswordRequired": "কনফার্ম পাসওয়ার্ড আবশ্যক।",
+    "passwordsMismatch": "পাসওয়ার্ড দুটি মেলেনি।",
+    "turnstileError": "ক্যাপচা লোড করা যায়নি। অনুগ্রহ করে রিফ্রেশ করে আবার চেষ্টা করুন।",
+    "googleSignInFailed": "Google সাইন-ইন ব্যর্থ হয়েছে।",
+    "googleStartFailed": "Google সাইন-ইন শুরু করা যায়নি।"
+  }
+}

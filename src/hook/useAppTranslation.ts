@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
 export type AppLang = "en" | "bn";
 
+const emptySubscribe = () => () => {};
+
 export function useAppTranslation(ns: string = "common") {
   const { t, i18n } = useTranslation(ns);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const ready = isHydrated && i18n.isInitialized;
   const lang: AppLang = ready && i18n.language === "bn" ? "bn" : "en";

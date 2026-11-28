@@ -51,7 +51,7 @@ export default function FAQ() {
 
   return (
     <section className="w-full py-12 sm:py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-zinc-100 sm:text-3xl lg:text-4xl">
             {text("title", FALLBACK_FAQ.title)}

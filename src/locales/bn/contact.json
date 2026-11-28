@@ -1,0 +1,37 @@
+{
+  "page": {
+    "titlePrefix": "চলুন একসাথে দারুণ",
+    "titleHighlight": "কিছু তৈরি করি",
+    "subtitle": "কোনো প্রশ্ন, নতুন টুলের আইডিয়া বা বাগ রিপোর্ট করার আছে? বার্তা পাঠান, আমি উত্তর দেব।"
+  },
+  "profile": {
+    "photoAlt": "কাওসার আহমেদ",
+    "name": "কাওসার আহমেদ",
+    "role": "সফটওয়্যার ডেভেলপার ও Toolify-এর প্রতিষ্ঠাতা",
+    "connectHeading": "আমার সাথে যুক্ত হোন",
+    "links": {
+      "facebook": "Facebook",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "gmail": "Gmail",
+      "telegram": "Telegram"
+    }
+  },
+  "form": {
+    "heading": "বার্তা পাঠান",
+    "submitButton": "বার্তা পাঠান",
+    "mailBodyNamePrefix": "নাম",
+    "mailBodyEmailPrefix": "ইমেইল",
+    "fields": {
+      "nameLabel": "নাম",
+      "namePlaceholder": "আপনার নাম",
+      "emailLabel": "ইমেইল",
+      "emailPlaceholder": "name@example.com",
+      "subjectLabel": "বিষয়",
+      "subjectPlaceholder": "এটি কী বিষয়ে?",
+      "messageLabel": "বার্তা",
+      "messagePlaceholder": "আপনার বার্তা লিখুন"
+    }
+  }
+}

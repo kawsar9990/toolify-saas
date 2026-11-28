@@ -77,7 +77,7 @@ export default function AllToolsClient({ tools }: AllToolsClientProps) {
 
   return (
     <section className="w-full min-h-[75vh] py-8 sm:py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
   
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">

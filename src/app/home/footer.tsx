@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useAppTranslation } from "@/hook/useAppTranslation";
 import { FALLBACK_SHOWCASE } from "@/data/showcase.fallback";
 import type { MobileTabItem, PreviewToolItem } from "@/types/showcase.types";
+import { useAuth } from "@/context/AuthContext";
 
 const NS = "showus";
 
 export default function AppShowcaseAndCta() {
   const { text, objects } = useAppTranslation(NS);
+  const { user, loading } = useAuth();
 
   const tools = objects<PreviewToolItem>(
     "showcase.tools",
@@ -57,10 +59,22 @@ export default function AppShowcaseAndCta() {
     "promoBanner.ctaHref",
     FALLBACK_SHOWCASE.promoBanner.ctaHref
   );
+  const promoAuthCtaLabel = text(
+    "promoBanner.authenticatedCtaLabel",
+    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaLabel
+  );
+  const promoAuthCtaHref = text(
+    "promoBanner.authenticatedCtaHref",
+    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaHref
+  );
+
+  const isAuthenticated = !loading && Boolean(user);
+  const activePromoLabel = isAuthenticated ? promoAuthCtaLabel : promoCtaLabel;
+  const activePromoHref = isAuthenticated ? promoAuthCtaHref : promoCtaHref;
 
   return (
     <section className="w-full py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#F6F6F7] px-6 py-12 transition-colors dark:bg-zinc-900/90 dark:ring-1 dark:ring-zinc-800 sm:px-12 sm:py-16 lg:px-16">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -74,10 +88,10 @@ export default function AppShowcaseAndCta() {
 
               <div className="mt-7">
                 <Link
-                  href={showcaseCtaHref}
+                  href={activePromoHref}
                   className="inline-flex items-center justify-center rounded-xl bg-zinc-950 px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 sm:text-sm"
                 >
-                  {showcaseCtaLabel}
+                  {activePromoLabel}
                 </Link>
               </div>
             </div>
@@ -135,10 +149,10 @@ export default function AppShowcaseAndCta() {
             </div>
 
             <Link
-              href={promoCtaHref}
+              href={activePromoHref}
               className="inline-flex shrink-0 items-center justify-center rounded-xl bg-zinc-950 px-6 py-3.5 text-xs font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99] sm:text-sm"
             >
-              {promoCtaLabel}
+              {activePromoLabel}
             </Link>
           </div>
         </div>

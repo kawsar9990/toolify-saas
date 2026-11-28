@@ -34,9 +34,9 @@ export default function HomeCategoryGrid({
       ? CATEGORY_CARDS_CONFIG.slice(0, limit)
       : CATEGORY_CARDS_CONFIG;
 
-  return (
+return (
     <section className="w-full py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
             {text("sectionTitle", localeFallback.sectionTitle)}

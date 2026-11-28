@@ -1,0 +1,42 @@
+import type { StepOneLocaleContent } from "@/types/auth/signup-step-one.types";
+
+export const FALLBACK_STEP_ONE: StepOneLocaleContent = {
+  title: "Create your account",
+  subtitle: "Start using Toolify with your basic account information.",
+  fields: {
+    firstNameLabel: "First Name *",
+    firstNamePlaceholder: "Enter first Name..",
+    lastNameLabel: "Last Name *",
+    lastNamePlaceholder: "Enter last Name..",
+    emailLabel: "Email *",
+    emailPlaceholder: "Enter Your email..",
+    phoneLabel: "Phone Number *",
+    phonePlaceholder: "Enter Your Mobile Number..",
+    passwordLabel: "Create Password *",
+    passwordPlaceholder: "Min 8 chars (A-z, 0-9)",
+    confirmPasswordLabel: "Confirm Password *",
+    confirmPasswordPlaceholder: "Re-enter password",
+  },
+  actions: {
+    submitReady: "Sign Up",
+    submitCaptchaRequired: "Complete Captcha to Continue",
+    dividerOr: "or",
+    googleContinue: "Continue with Google",
+    googleRedirecting: "Sign Up to Google...",
+    alreadyHaveAccount: "Already have an account?",
+    logInLink: "Log in",
+    showPasswordAria: "Show password",
+    hidePasswordAria: "Hide password",
+    showConfirmPasswordAria: "Show confirm password",
+    hideConfirmPasswordAria: "Hide confirm password",
+  },
+  errors: {
+    firstNameRequired: "First name is required.",
+    lastNameRequired: "Last name is required.",
+    confirmPasswordRequired: "Confirm password is required.",
+    passwordsMismatch: "Passwords do not match.",
+    turnstileError: "Captcha failed to load. Please refresh and try again.",
+    googleSignInFailed: "Google sign-in failed.",
+    googleStartFailed: "Could not start Google sign-in.",
+  },
+};

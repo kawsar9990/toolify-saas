@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getToolMetaBySlug } from "@/data/Tools/all-tools";
 import { loadToolComponent, loadToolMetadata } from "@/Tools";
-import HideShellLayout from "@/components/layout/HideShellLayout";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 
 
@@ -47,10 +46,9 @@ async function ToolRenderer({ params }: ToolPageProps) {
     : "/";
 
   return (
-    <>
-      <HideShellLayout />
+    <div data-hide-shell="true">
       <ToolComponent backHref={backHref} />
-    </>
+    </div>
   );
 }
 
