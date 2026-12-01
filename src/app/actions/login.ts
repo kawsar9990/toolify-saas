@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import {
   checkIpBlockStatus,
   recordIpAuthActivity,
@@ -11,6 +12,7 @@ import {
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const turnstileSecretKey = process.env.TURNSTILE_SECRET_KEY || "";
 
 async function getSsrSupabase() {
@@ -30,6 +32,51 @@ async function getSsrSupabase() {
     },
   });
 }
+
+function getAdminSupabase() {
+  if (!supabaseServiceRoleKey) return null;
+  return createClient(supabaseUrl, supabaseServiceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
+}
+
+async function doesEmailExist(email: string): Promise<boolean | null> {
+  const admin = getAdminSupabase();
+  if (!admin) return null;
+
+  try {
+    let page = 1;
+    const perPage = 1000;
+
+    while (true) {
+      const { data, error } = await admin.auth.admin.listUsers({
+        page,
+        perPage,
+      });
+
+      if (error || !data?.users) {
+        return null;
+      }
+
+      const found = data.users.some(
+        (u) => u.email?.trim().toLowerCase() === email
+      );
+      if (found) return true;
+
+      if (data.users.length < perPage) {
+        return false;
+      }
+
+      page += 1;
+    }
+  } catch {
+    return null;
+  }
+}
+
 
 async function verifyTurnstile(token?: string): Promise<boolean> {
   if (!turnstileSecretKey) return true;
@@ -53,6 +100,7 @@ async function verifyTurnstile(token?: string): Promise<boolean> {
 export interface LoginActionResult {
   ok: boolean;
   error?: string;
+  errorType?: "EMAIL_NOT_FOUND" | "INVALID_PASSWORD" | "OTHER";
   ipBlocked?: boolean;
   accountBlocked?: boolean;
   blockReason?: "temporary" | "permanent";
@@ -92,12 +140,31 @@ export async function loginUserAction(payload: {
   });
 
   if (error || !data.user) {
+    const emailExists = await doesEmailExist(email);
+
+    if (emailExists === false) {
+      return {
+        ok: false,
+        errorType: "EMAIL_NOT_FOUND",
+        error: "No account found with this email. Please sign up first.",
+      };
+    }
+    
+    if (emailExists === true) {
+      return {
+        ok: false,
+        errorType: "INVALID_PASSWORD",
+        error: "Invalid password. Please try again.",
+      };
+    }
+    
     return {
       ok: false,
+      errorType: "OTHER",
       error: error?.message || "Invalid email or password.",
     };
   }
-
+    
   const userId = data.user.id;
 
   const accStatus = await checkAccountBlockStatus(userId);
@@ -105,6 +172,7 @@ export async function loginUserAction(payload: {
     await ssr.auth.signOut();
     return {
       ok: false,
+      errorType: "OTHER",
       accountBlocked: true,
       blockReason: accStatus.reason,
       error:
@@ -121,6 +189,7 @@ export async function loginUserAction(payload: {
     await ssr.auth.signOut();
     return {
       ok: false,
+      errorType: "OTHER",
       ipBlocked: ipNext.blocked,
       accountBlocked: accNext.blocked,
       blockReason: ipNext.blocked ? ipNext.reason : accNext.reason,

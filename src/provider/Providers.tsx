@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@/lib/notify";
 import { AuthProvider } from "@/context/AuthContext";
+import { SwalProvider } from "@/context/SwalContext";
 import i18n from "@/lib/i18n";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -16,8 +17,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
           disableTransitionOnChange
         >
           <AuthProvider>
+          <SwalProvider>
           {children}
           <ToastProvider />
+          </SwalProvider> 
         </AuthProvider>
         </ThemeProvider>
       </I18nextProvider>

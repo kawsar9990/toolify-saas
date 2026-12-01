@@ -1,0 +1,17 @@
+{
+  "forgotOtpStep": {
+    "changeEmail": "ইমেইল পরিবর্তন করুন",
+    "title": "আপনার ইমেইল যাচাই করুন",
+    "subtitlePrefix": "এই ইমেইলে পাঠানো ভেরিফিকেশন কোডটি লিখুন:",
+    "expiredStatus": "মেয়াদ শেষ",
+    "expiresInStatus": "মেয়াদ বাকি",
+    "expiredMessage": "ওটিপি (OTP)-এর মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে আবার পাঠান।",
+    "incompleteOtpError": "সম্পূর্ণ ৬ সংখ্যার কোডটি লিখুন।",
+    "verifyingButton": "যাচাই হচ্ছে...",
+    "verifyButton": "যাচাই করে এগিয়ে যান",
+    "didNotReceivePrefix": "কোড পাননি?",
+    "resendingButton": "পাঠানো হচ্ছে...",
+    "resendButton": "কোড আবার পাঠান",
+    "resendInPrefix": "আবার পাঠানো যাবে"
+  }
+}

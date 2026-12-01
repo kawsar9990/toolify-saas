@@ -37,6 +37,13 @@ import enlogin from "../locales/en/auth/login.json";
 import bnlogin from "../locales/bn/auth/login.json";
 import encontact from "../locales/en/contact.json";
 import bncontact from "../locales/bn/contact.json";
+import enforgotcap from "../locales/en/auth/forgotCaptcha.json";
+import bnforgotcap from "../locales/bn/auth/forgotCaptcha.json";
+import enforgotreset from "../locales/en/auth/forgotReset.en.json";
+import bnforgotreset from "../locales/bn/auth/forgotReset.bn.json";
+import enforgototp from "../locales/en/auth/forgotOtp.en.json";
+import bnforgototp from "../locales/bn/auth/forgotOtp.bn.json";
+
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
@@ -61,6 +68,9 @@ if (!i18n.isInitialized) {
         authblock: enauthblock,
         login: enlogin,
         contact: encontact,
+        forgotcaptcha: enforgotcap,
+        forgotreset: enforgotreset,
+        forgototp: enforgototp,
       },
       bn: {
         translation: bnCommon,
@@ -81,14 +91,17 @@ if (!i18n.isInitialized) {
         signupOtp: bnsignupOtp,
         authblock: bnauthblock,
         login: bnlogin,
-        contact: bncontact
+        contact: bncontact,
+        forgotcaptcha: bnforgotcap,
+        forgotreset: bnforgotreset,
+        forgototp: bnforgototp,
       },
     },
     defaultNS: "translation",
     ns: ["translation", "common", "faq", "toolslider", "toolcategory",
        "cookiepolicy", "privacypolicy", "terms", "refundpolicy", "about",
         "showus", "auth", "signupone", "signuptwo", "signupOtp",
-        "authblock", "login", "contact"],
+        "authblock", "login", "contact", "forgotcaptcha", "forgotreset", "forgototp"],
     lng: "en",
     fallbackLng: "en",
     interpolation: {

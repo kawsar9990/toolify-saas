@@ -7,6 +7,10 @@ import { ShieldCheck, Zap } from "lucide-react";
 import { useAppTranslation } from "@/hook/useAppTranslation";
 import { FALLBACK_AUTH } from "@/data/auth/auth.fallback";
 import AuthBlockGate from "@/components/auth/AuthBlockGate";
+import { notFound } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+import ToolLoader from "@/components/Loading/ToolLoadingScreen";
+
 
 const NS = "auth";
 
@@ -16,6 +20,15 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   const { text } = useAppTranslation(NS);
+  const { user, loading } = useAuth();
+
+  if (!loading && user) {
+    notFound();
+  }
+
+  if (loading) {
+    return <ToolLoader label="Checking session..." size="md" fullScreen />;
+  }
 
   return (
     <div data-hide-shell="true" className="min-h-screen w-full bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#0B0F19] dark:text-slate-100">
