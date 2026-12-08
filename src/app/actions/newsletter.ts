@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { logNewsletterSubscribed } from "../../utils/history/newsletter-logs";
 
 export async function subscribeNewsletterAction(input: {
   email: string;
@@ -58,6 +59,11 @@ export async function subscribeNewsletterAction(input: {
   if (error) {
     return { ok: false, error: "Failed to save subscription to database." };
   }
+
+  await logNewsletterSubscribed({
+    userId: user.id,
+    email: cleanEmail,
+  });
 
   return { ok: true };
 }

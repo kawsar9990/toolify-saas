@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSwal } from "@/context/SwalContext";
-import { createForgotAlertMiddleware } from "@/utils/alerts/ForgotPassword";
+import { createForgotAlertMiddleware } from "@/utils/sweetalert/forgot-alert";
 import type { AuthBlockState } from "@/app/(auth)/blockdeviceview/BlockedDeviceView";
 import ForgotEmailStep from "./ForgotStepOne";
 import ForgotOtpStep from "./ForgotOtp";

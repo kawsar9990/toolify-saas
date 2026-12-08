@@ -278,7 +278,7 @@ export default function About() {
 
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:gap-2.5">
               <Link
-                href="/tools"
+                href="/all-tools"
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 text-xs font-semibold text-white shadow-md shadow-indigo-600/25 transition-colors hover:bg-indigo-700 sm:h-11 sm:text-sm"
               >
                 <span>

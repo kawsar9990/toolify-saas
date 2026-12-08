@@ -4,11 +4,18 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import {
-  checkIpBlockStatus,
+  checkAnyDeviceBlock,
   recordIpAuthActivity,
   checkAccountBlockStatus,
   recordAccountAuthActivity,
 } from "./auth-guard";
+
+import {
+  logNewLogin,
+  logLoginFailed,
+  logDeviceBlocked,
+  logAccountBlocked,
+} from "../../utils/history/auth-logs";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -42,6 +49,47 @@ function getAdminSupabase() {
     },
   });
 }
+
+
+async function reactivateDeactivatedUser(
+  userId: string,
+  metadata: Record<string, unknown> | undefined
+): Promise<{ ok: boolean; error?: string }> {
+  const admin = getAdminSupabase();
+  if (!admin) return { ok: true };
+
+  const { data: profile } = await admin
+    .from("profiles")
+    .select("is_deactivated, delete_after_at")
+    .eq("id", userId)
+    .maybeSingle();
+
+  if (!profile?.is_deactivated) return { ok: true };
+
+  if (
+    profile.delete_after_at &&
+    new Date(profile.delete_after_at).getTime() <= Date.now()
+  ) {
+    await admin.from("profiles").delete().eq("id", userId);
+    await admin.auth.admin.deleteUser(userId);
+    return { ok: false, error: "This account has been permanently deleted." };
+  }
+
+  await admin
+    .from("profiles")
+    .update({ is_deactivated: false, deactivated_at: null, delete_after_at: null })
+    .eq("id", userId);
+
+  const { deactivated_at: _d, delete_after_at: _x, account_status: _s, ...rest } =
+    (metadata || {}) as Record<string, unknown>;
+  await admin.auth.admin.updateUserById(userId, {
+    user_metadata: { ...rest, account_status: "active" },
+  });
+
+  return { ok: true };
+}
+
+
 
 async function doesEmailExist(email: string): Promise<boolean | null> {
   const admin = getAdminSupabase();
@@ -106,6 +154,8 @@ export interface LoginActionResult {
   blockReason?: "temporary" | "permanent";
 }
 
+
+
 export async function loginUserAction(payload: {
   email: string;
   password: string;
@@ -114,9 +164,13 @@ export async function loginUserAction(payload: {
 }): Promise<LoginActionResult> {
   const email = payload.email.trim().toLowerCase();
 
-
-  const ipStatus = await checkIpBlockStatus();
+  const ipStatus = await checkAnyDeviceBlock(); 
   if (ipStatus.blocked) {
+    await logDeviceBlocked({
+      email,
+      permanent: ipStatus.reason === "permanent",
+      reason: "Sign-in blocked because device is restricted.",
+    });
     return {
       ok: false,
       ipBlocked: true,
@@ -139,6 +193,7 @@ export async function loginUserAction(payload: {
     password: payload.password,
   });
 
+
   if (error || !data.user) {
     const emailExists = await doesEmailExist(email);
 
@@ -149,27 +204,56 @@ export async function loginUserAction(payload: {
         error: "No account found with this email. Please sign up first.",
       };
     }
-    
+
     if (emailExists === true) {
+      await logLoginFailed({
+        email,
+        reason: "Invalid password entered during sign-in.",
+      });
+
       return {
         ok: false,
         errorType: "INVALID_PASSWORD",
         error: "Invalid password. Please try again.",
       };
     }
-    
+
+    await logLoginFailed({
+      email,
+      reason: error?.message || "Invalid email or password.",
+    });
+
     return {
       ok: false,
       errorType: "OTHER",
       error: error?.message || "Invalid email or password.",
     };
   }
+
     
   const userId = data.user.id;
+
+  const reactivation = await reactivateDeactivatedUser(
+    userId,
+    data.user.user_metadata
+  );
+  if (!reactivation.ok) {
+    await ssr.auth.signOut();
+    return { ok: false, errorType: "OTHER", error: reactivation.error };
+  }
 
   const accStatus = await checkAccountBlockStatus(userId);
   if (accStatus.blocked) {
     await ssr.auth.signOut();
+    await logAccountBlocked({
+      userId,
+      email,
+      permanent: accStatus.reason === "permanent",
+      reason:
+        accStatus.reason === "permanent"
+          ? "Account permanently suspended."
+          : "Account temporarily blocked for 24 hours.",
+    });
     return {
       ok: false,
       errorType: "OTHER",
@@ -180,7 +264,7 @@ export async function loginUserAction(payload: {
           ? "This account has been permanently suspended."
           : "This account is temporarily blocked for 24 hours.",
     };
-  }
+  };
 
   const ipNext = await recordIpAuthActivity();
   const accNext = await recordAccountAuthActivity(userId, email);
@@ -204,6 +288,12 @@ export async function loginUserAction(payload: {
     httpOnly: false,
     sameSite: "lax",
     maxAge: payload.rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24,
+  });
+
+  await logNewLogin({
+    userId,
+    email,
+    method: "password",
   });
 
   return { ok: true };

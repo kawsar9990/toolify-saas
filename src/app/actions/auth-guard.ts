@@ -3,6 +3,13 @@
 import { headers } from "next/headers";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 
+import {
+  logIpBlocked,
+  logAccountBlocked,
+} from "../../utils/history/auth-logs";
+
+import { checkDeviceBlock } from "./manage-account";
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
@@ -95,7 +102,6 @@ export async function recordIpAuthActivity(ip?: string): Promise<BlockStatusResu
     return { blocked: true, reason: "temporary" };
   }
 
-
   const timestamps = pruneTimestamps(existing?.activity_timestamps, now);
   timestamps.push(now);
 
@@ -105,7 +111,6 @@ export async function recordIpAuthActivity(ip?: string): Promise<BlockStatusResu
 
   if (timestamps.length >= MAX_LOGIN_LOGOUT_EVENTS) {
     strikeCount += 1;
-
     timestamps.length = 0;
 
     if (strikeCount >= 2) {
@@ -127,6 +132,15 @@ export async function recordIpAuthActivity(ip?: string): Promise<BlockStatusResu
     is_permanent_blocked: isPermanent,
     updated_at: nowIso,
   });
+
+  if (isPermanent || tempBlockedUntil) {
+    await logIpBlocked({
+      permanent: isPermanent,
+      reason: isPermanent
+        ? `IP (${targetIp}) permanently blocked after repeated auth activity strikes.`
+        : `IP (${targetIp}) temporarily blocked for ${TEMP_BLOCK_HOURS} hours after auth activity limit.`,
+    });
+  }
 
   if (isPermanent) return { blocked: true, reason: "permanent" };
   if (tempBlockedUntil) return { blocked: true, reason: "temporary" };
@@ -225,6 +239,17 @@ export async function recordAccountAuthActivity(
     updated_at: nowIso,
   });
 
+  if (isPermanent || tempBlockedUntil) {
+    await logAccountBlocked({
+      userId,
+      email,
+      permanent: isPermanent,
+      reason: isPermanent
+        ? "Account permanently suspended after repeated auth activity strikes."
+        : `Account temporarily blocked for ${TEMP_BLOCK_HOURS} hours after auth activity limit.`,
+    });
+  }
+
   if (isPermanent) return { blocked: true, reason: "permanent" };
   if (tempBlockedUntil) return { blocked: true, reason: "temporary" };
   return { blocked: false };
@@ -267,9 +292,9 @@ export async function getInitialAuthBlockState(userId?: string): Promise<{
   target: "account" | "device";
   mode: "temporary" | "permanent";
 } | null> {
-  const ipStatus = await checkIpBlockStatus();
-  if (ipStatus.blocked && ipStatus.reason) {
-    return { target: "device", mode: ipStatus.reason };
+  const deviceStatus = await checkAnyDeviceBlock();
+  if (deviceStatus.blocked && deviceStatus.reason) {
+    return { target: "device", mode: deviceStatus.reason };
   }
 
   if (userId) {
@@ -280,4 +305,15 @@ export async function getInitialAuthBlockState(userId?: string): Promise<{
   }
 
   return null;
+}
+
+
+export async function checkAnyDeviceBlock(): Promise<BlockStatusResult> {
+  const ipStatus = await checkIpBlockStatus();
+  if (ipStatus.blocked) return ipStatus;
+
+  const deleteBlock = await checkDeviceBlock();
+  if (deleteBlock.blocked) return { blocked: true, reason: "temporary" };
+
+  return { blocked: false };
 }

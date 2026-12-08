@@ -1,17 +1,80 @@
+
 "use client";
+
+import { useLayoutEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+
+const subscribe = () => () => {};
 
 interface ToolLoaderProps {
   label?: string;
   size?: "sm" | "md";
   fullScreen?: boolean;
+  lockScroll?: boolean;
 }
 
 export default function ToolLoader({
   label,
   size = "md",
   fullScreen = true,
+  lockScroll = true,
 }: ToolLoaderProps) {
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+
   const dimension = size === "sm" ? 64 : 80;
+
+  useLayoutEffect(() => {
+    if (!fullScreen || !lockScroll) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    const previous = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverscroll: body.style.overscrollBehavior,
+      bodyTouchAction: body.style.touchAction,
+    };
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    html.style.overscrollBehavior = "none";
+    body.style.overscrollBehavior = "none";
+
+    body.style.touchAction = "none";
+
+    const preventScroll = (event: Event) => {
+      event.preventDefault();
+    };
+
+    window.addEventListener("wheel", preventScroll, {
+      passive: false,
+    });
+
+    window.addEventListener("touchmove", preventScroll, {
+      passive: false,
+    });
+
+    return () => {
+      html.style.overflow = previous.htmlOverflow;
+      body.style.overflow = previous.bodyOverflow;
+
+      html.style.overscrollBehavior = previous.htmlOverscroll;
+      body.style.overscrollBehavior = previous.bodyOverscroll;
+
+      body.style.touchAction = previous.bodyTouchAction;
+
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+    };
+  }, [fullScreen, lockScroll]);
+
 
   const loaderGraphic = (
     <div className="flex flex-col items-center justify-center gap-3">
@@ -26,7 +89,6 @@ export default function ToolLoader({
           className="h-full w-full overflow-visible"
           fill="none"
         >
-        
           <g
             className="origin-center animate-[spin_2.1s_linear_infinite]"
             style={{ transformBox: "fill-box" }}
@@ -42,7 +104,6 @@ export default function ToolLoader({
             />
           </g>
 
-        
           <g
             className="origin-center animate-[spin_1.45s_linear_infinite_reverse]"
             style={{ transformBox: "fill-box" }}
@@ -58,7 +119,6 @@ export default function ToolLoader({
             />
           </g>
 
-        
           <g
             className="origin-center animate-[spin_1s_linear_infinite]"
             style={{ transformBox: "fill-box" }}
@@ -122,13 +182,28 @@ export default function ToolLoader({
     </div>
   );
 
+
   if (!fullScreen) {
     return loaderGraphic;
   }
 
-  return (
-    <div className="h-dvh w-full overflow-hidden sm:h-auto sm:min-h-dvh sm:overflow-visible bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-[#0f172a] dark:via-[#111827] dark:to-[#1e293b] flex items-center justify-center p-6">
-      {loaderGraphic}
-    </div>
+  const fixedScreen = (
+    
+<div
+  className="fixed inset-0 z-[2147483647] flex h-[100dvh] w-full items-center justify-center overflow-hidden overscroll-none bg-gradient-to-br from-slate-50 via-white to-slate-100 p-6 select-none dark:from-[#0f172a] dark:via-[#111827] dark:to-[#1e293b]"
+  role="alert"
+  aria-live="assertive"
+  aria-label={label ?? "Loading"}
+>
+  {loaderGraphic}
+</div>
+
   );
+
+
+  if (mounted && typeof document !== "undefined") {
+    return createPortal(fixedScreen, document.body);
+  }
+
+  return fixedScreen;
 }

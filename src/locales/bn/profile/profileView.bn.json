@@ -1,0 +1,17 @@
+{
+  "profilePage": {
+    "loadingText": "লোড হচ্ছে...",
+    "openingEditLabel": "এডিট প্রোফাইল খোলা হচ্ছে...",
+    "editProfileButton": "এডিট প্রোফাইল",
+    "sectionTitle": "ব্যক্তিগত তথ্য",
+    "sectionSubtitle": "আপনার অ্যাকাউন্ট পরিচিতি এবং যোগাযোগের বিবরণ।",
+    "noneFallback": "নেই",
+    "fields": {
+      "fullName": "পুরো নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন",
+      "nationality": "জাতীয়তা",
+      "gender": "লিঙ্গ"
+    }
+  }
+}

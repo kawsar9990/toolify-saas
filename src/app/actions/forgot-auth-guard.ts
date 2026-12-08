@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
+import { logForgotGuardBlock } from "../../utils/history/forgot-logs";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -184,6 +185,18 @@ async function consumeSingleQuota72h(
       { onConflict: "key_type,key_value" }
     );
 
+    await logForgotGuardBlock({
+      email: keyType === "email" ? keyValue : undefined,
+      title:
+        target === "device"
+          ? "Forgot Password Device Blocked (72h)"
+          : "Forgot Password Account Blocked (72h)",
+      summary:
+        target === "device"
+          ? `Device IP (${keyValue}) blocked for 72 hours after repeated password reset requests.`
+          : `Account (${keyValue}) blocked for 72 hours after repeated password reset requests.`,
+    });
+
     return {
       blocked: true,
       target,
@@ -267,6 +280,16 @@ export async function setManualForgotBlock(input: {
     },
     { onConflict: "key_type,key_value" }
   );
+
+  if (input.blocked) {
+    await logForgotGuardBlock({
+      email: input.keyType === "email" ? cleanValue : undefined,
+      title: "Password Reset Blocked by Admin",
+      summary:
+        input.note ||
+        `Password reset manually blocked for ${input.keyType}: ${cleanValue}.`,
+    });
+  }
 
   return { ok: true as const };
 }

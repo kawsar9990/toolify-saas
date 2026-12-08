@@ -7,10 +7,25 @@ import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { buildOtpEmailHtml } from "@/lib/otp-email-template";
 import {
   checkIpBlockStatus,
+  checkAnyDeviceBlock,
   recordIpAuthActivity,
   checkAccountBlockStatus,
   recordAccountAuthActivity,
 } from "./auth-guard";
+
+import {
+  logNewSignupCompleted,
+  logNewLogin,
+  logDeviceBlocked,
+  logAccountBlocked,
+} from "../../utils/history/auth-logs";
+import {
+  logOtpSent,
+  logOtpTimedOut,
+  logOtpFailed,
+  logOtpVerified,
+  logOtpBlocked,
+} from "../../utils/history/otp-logs";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -208,7 +223,7 @@ export interface RequestSignupOtpInput {
 
 export async function requestSignupOtp(input: RequestSignupOtpInput) {
   
-  const ipStatus = await checkIpBlockStatus();
+  const ipStatus = await checkAnyDeviceBlock();
   if (ipStatus.blocked) {
     return {
       ok: false,
@@ -310,17 +325,33 @@ export async function requestSignupOtp(input: RequestSignupOtpInput) {
       return { ok: false, error: "Account created, please log in manually." };
     }
 
+    await logNewSignupCompleted({
+      userId: created.user.id,
+      email,
+      viaOtp: false,
+    });
+
     return { ok: true, otpRequired: false };
   }
 
   const clientIp = await getClientIp();
   const emailQuota = checkAndRecordOtpQuota(`otp:email:${email}`);
   if (!emailQuota.ok) {
+    await logOtpBlocked({
+      email,
+      flow: "signup",
+      reason: emailQuota.error,
+    });
     return { ok: false, error: emailQuota.error };
   }
 
   const ipQuota = checkAndRecordOtpQuota(`otp:ip:${clientIp}`);
   if (!ipQuota.ok) {
+    await logOtpBlocked({
+      email,
+      flow: "signup",
+      reason: ipQuota.error,
+    });
     return { ok: false, error: ipQuota.error };
   }
 
@@ -353,6 +384,11 @@ export async function requestSignupOtp(input: RequestSignupOtpInput) {
     return { ok: false, error: "Failed to send OTP email. Please try again." };
   }
 
+  await logOtpSent({
+    email,
+    flow: "signup",
+  });
+
   return { ok: true, otpRequired: true };
 }
 
@@ -369,11 +405,15 @@ export interface VerifySignupOtpPayload {
 }
 
 
-
 export async function verifySignupOtpAndCreateUser(payload: VerifySignupOtpPayload) {
   
-  const ipStatus = await checkIpBlockStatus();
+  const ipStatus = await checkAnyDeviceBlock();
   if (ipStatus.blocked) {
+    await logDeviceBlocked({
+      email: payload.email.trim().toLowerCase(),
+      permanent: ipStatus.reason === "permanent",
+      reason: "Signup OTP verification blocked on restricted device.",
+    });
     return {
       ok: false,
       ipBlocked: true,
@@ -408,12 +448,27 @@ export async function verifySignupOtpAndCreateUser(payload: VerifySignupOtpPaylo
 
   if (new Date(record.expires_at).getTime() < Date.now()) {
     await admin.from("signup_otps").delete().eq("id", record.id);
-    return { ok: false, error: "OTP has expired. Please request a new code." };
+    await logOtpTimedOut({
+      email,
+      flow: "signup",
+    });
+    return {
+      ok: false,
+      error: "OTP has expired. Please request a new code.",
+    };
   }
 
   if (record.attempts >= 5) {
     await admin.from("signup_otps").delete().eq("id", record.id);
-    return { ok: false, error: "Too many wrong attempts. Request a new OTP." };
+    await logOtpBlocked({
+      email,
+      flow: "signup",
+      reason: "Signup OTP invalidated after 5 failed attempts.",
+    });
+    return {
+      ok: false,
+      error: "Too many wrong attempts. Request a new OTP.",
+    };
   }
 
   const isMatch = hashOtp(otp) === record.otp_hash;
@@ -421,12 +476,24 @@ export async function verifySignupOtpAndCreateUser(payload: VerifySignupOtpPaylo
     const nextAttempts = record.attempts + 1;
     if (nextAttempts >= 5) {
       await admin.from("signup_otps").delete().eq("id", record.id);
+      await logOtpBlocked({
+        email,
+        flow: "signup",
+        reason: "Signup OTP invalidated after 5 failed attempts.",
+      });
       return { ok: false, error: "Too many wrong attempts. OTP invalidated." };
     }
     await admin
       .from("signup_otps")
       .update({ attempts: nextAttempts })
       .eq("id", record.id);
+
+      await logOtpFailed({
+      email,
+      flow: "signup",
+      reason: `Wrong OTP code entered (${5 - nextAttempts} attempt(s) remaining).`,
+     });
+
     return {
       ok: false,
       error: `Invalid OTP. ${5 - nextAttempts} attempt(s) remaining.`,
@@ -455,6 +522,13 @@ export async function verifySignupOtpAndCreateUser(payload: VerifySignupOtpPaylo
     };
   }
 
+  await logOtpVerified({
+    userId: created.user.id,
+    email,
+    flow: "signup",
+  });
+
+
   const ssr = await getSsrSupabase();
   const { error: signInErr } = await ssr.auth.signInWithPassword({
     email,
@@ -472,8 +546,13 @@ export async function verifySignupOtpAndCreateUser(payload: VerifySignupOtpPaylo
 
 export async function loginWithPassword(emailInput: string, password: string) {
   const email = emailInput.trim().toLowerCase();
-  const ipStatus = await checkIpBlockStatus();
+  const ipStatus = await checkAnyDeviceBlock();
   if (ipStatus.blocked) {
+    await logDeviceBlocked({
+      email,
+      permanent: ipStatus.reason === "permanent",
+      reason: "Sign-in attempt blocked on restricted device.",
+    });
     return {
       ok: false,
       ipBlocked: true,
@@ -500,6 +579,15 @@ export async function loginWithPassword(emailInput: string, password: string) {
   const accStatus = await checkAccountBlockStatus(userId);
   if (accStatus.blocked) {
     await ssr.auth.signOut();
+    await logAccountBlocked({
+      userId,
+      email,
+      permanent: accStatus.reason === "permanent",
+      reason:
+        accStatus.reason === "permanent"
+          ? "Account permanently suspended."
+          : "Account temporarily blocked for 24 hours.",
+    });
     return {
       ok: false,
       accountBlocked: true,
@@ -525,6 +613,12 @@ export async function loginWithPassword(emailInput: string, password: string) {
         "Limit exceeded (10 login/logout actions in 24 hours). Access has been suspended.",
     };
   }
+
+  await logNewLogin({
+    userId,
+    email,
+    method: "password",
+  });
 
   return { ok: true };
 }

@@ -1,0 +1,32 @@
+{
+  "securityPage": {
+    "headerTitle": "অ্যাকাউন্ট সিকিউরিটি",
+    "headerSubtitle": "নিয়মিত পাসওয়ার্ড আপডেট করে আপনার অ্যাকাউন্ট সুরক্ষিত রাখুন।",
+    "formTitle": "পাসওয়ার্ড পরিবর্তন করুন",
+    "formSubtitle": "নতুন পাসওয়ার্ড সেট করার আগে আপনার পুরনো পাসওয়ার্ড যাচাই করুন।",
+    "forgotPasswordLink": "পাসওয়ার্ড ভুলে গেছেন?",
+    "updatingButton": "আপডেট হচ্ছে...",
+    "updatePasswordButton": "পাসওয়ার্ড আপডেট করুন",
+    "fields": {
+      "oldPasswordLabel": "পুরনো পাসওয়ার্ড",
+      "oldPasswordPlaceholder": "আপনার বর্তমান পাসওয়ার্ড লিখুন..",
+      "showOldPasswordAriaLabel": "পুরনো পাসওয়ার্ড দেখান",
+      "hideOldPasswordAriaLabel": "পুরনো পাসওয়ার্ড লুকান",
+      "newPasswordLabel": "নতুন পাসওয়ার্ড তৈরি করুন",
+      "newPasswordPlaceholder": "আপনার নতুন পাসওয়ার্ড লিখুন..",
+      "showNewPasswordAriaLabel": "নতুন পাসওয়ার্ড দেখান",
+      "hideNewPasswordAriaLabel": "নতুন পাসওয়ার্ড লুকান",
+      "confirmPasswordLabel": "নতুন পাসওয়ার্ড পুনরায় লিখুন",
+      "confirmPasswordPlaceholder": "আপনার কনফার্ম পাসওয়ার্ড লিখুন..",
+      "showConfirmPasswordAriaLabel": "কনফার্ম পাসওয়ার্ড দেখান",
+      "hideConfirmPasswordAriaLabel": "কনফার্ম পাসওয়ার্ড লুকান"
+    },
+    "alerts": {
+      "successTitle": "পাসওয়ার্ড পরিবর্তিত হয়েছে",
+      "successText": "আপনার অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে আপডেট করা হয়েছে।",
+      "googleAccountErrorTitle": "পাসওয়ার্ড মেলেনি",
+      "defaultErrorTitle": "পরিবর্তন ব্যর্থ হয়েছে",
+      "defaultErrorText": "পাসওয়ার্ড পরিবর্তন করা যায়নি।"
+    }
+  }
+}

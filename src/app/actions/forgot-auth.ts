@@ -5,6 +5,13 @@ import { headers } from "next/headers";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { buildOtpEmailHtml } from "@/lib/otp-email-template";
 
+import {
+  logForgotOtpFailed,
+  logForgotGuardBlock,
+  logForgotPasswordSuccess,
+  logForgotPasswordError,
+} from "../../utils/history/forgot-logs";
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const brevoApiKey = process.env.BREVO_API_KEY!;
@@ -112,7 +119,6 @@ function isStrongPassword(pass: string): boolean {
   );
 }
 
-
 async function verifyGoogleRecaptcha(token?: string): Promise<boolean> {
   if (!recaptchaSecretKey) return true; 
   if (!token) return false;
@@ -160,7 +166,6 @@ async function findAuthUserByEmail(
     if (found) {
       return { user: found, error: null };
     }
-
     if (data.users.length < perPage) {
       break;
     }
@@ -284,7 +289,6 @@ async function readBlock(
       console.error("readBlock clear expired error:", clearError.message);
     }
   }
-
   return { blocked: false };
 }
 
@@ -465,6 +469,14 @@ export async function sendForgotOtpAction(input: {
 
   const blockStatus = await checkForgotBlockStatus(cleanEmail);
   if (blockStatus.blocked) {
+    await logForgotGuardBlock({
+      email: cleanEmail,
+      title:
+        blockStatus.target === "device"
+          ? "Password Reset Blocked (Device)"
+          : "Password Reset Blocked (Account)",
+      summary: "Blocked from requesting password reset OTP due to active restriction.",
+    });
     return {
       ok: false,
       forgotBlocked: true,
@@ -493,6 +505,12 @@ export async function sendForgotOtpAction(input: {
   if (!matchedUser) {
     const unmatchedStatus = await recordUnmatchedAttempt();
     if (unmatchedStatus.blocked) {
+      await logForgotGuardBlock({
+        email: cleanEmail,
+        title: "Device Blocked on Reset Attempts (7d)",
+        summary:
+          "Device blocked for 7 days after 5 unknown-email reset attempts in 24 hours.",
+      });
       return {
         ok: false,
         forgotBlocked: true,
@@ -512,6 +530,12 @@ export async function sendForgotOtpAction(input: {
 
   const hitStatus = await recordOtpRequest(cleanEmail);
   if (hitStatus.blocked) {
+    await logForgotGuardBlock({
+      email: cleanEmail,
+      title: "Password Reset Quota Exceeded (7d)",
+      summary:
+        "Account blocked for 7 days after exceeding 24-hour password reset OTP limit.",
+    });
     return {
       ok: false,
       forgotBlocked: true,
@@ -545,6 +569,10 @@ export async function sendForgotOtpAction(input: {
 
   if (insertErr) {
     await refundOtpRequest(cleanEmail);
+    await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: "Could not initialize password reset OTP in database.",
+    });
     return {
       ok: false,
       code: "OTP_INIT_FAILED",
@@ -561,6 +589,10 @@ export async function sendForgotOtpAction(input: {
   } catch {
     await admin.from("signup_otps").delete().eq("email", storageKey);
     await refundOtpRequest(cleanEmail);
+    await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: "Failed to deliver password reset OTP email via Brevo.",
+    });
     return {
       ok: false,
       code: "OTP_SEND_FAILED",
@@ -602,6 +634,10 @@ export async function verifyForgotOtpCodeAction(input: {
     .single();
 
   if (fetchErr || !record) {
+    await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: "Failed to deliver password reset OTP email via Brevo.",
+    });
     return {
       ok: false,
       code: "INVALID_OTP",
@@ -611,6 +647,10 @@ export async function verifyForgotOtpCodeAction(input: {
 
   if (new Date(record.expires_at).getTime() < Date.now()) {
     await admin.from("signup_otps").delete().eq("id", record.id);
+    await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: "Password reset OTP timed out / expired before verification.",
+    });
     return {
       ok: false,
       code: "OTP_EXPIRED",
@@ -620,6 +660,10 @@ export async function verifyForgotOtpCodeAction(input: {
 
   if (record.attempts >= 5) {
     await admin.from("signup_otps").delete().eq("id", record.id);
+    await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: "Password reset OTP invalidated after 5 failed attempts.",
+    });
     return {
       ok: false,
       code: "TOO_MANY_ATTEMPTS",
@@ -632,6 +676,10 @@ export async function verifyForgotOtpCodeAction(input: {
     const nextAttempts = record.attempts + 1;
     if (nextAttempts >= 5) {
       await admin.from("signup_otps").delete().eq("id", record.id);
+      await logForgotOtpFailed({
+        email: cleanEmail,
+        reason: "Password reset OTP invalidated after 5 wrong attempts.",
+      });
       return {
         ok: false,
         code: "TOO_MANY_ATTEMPTS",
@@ -642,6 +690,12 @@ export async function verifyForgotOtpCodeAction(input: {
       .from("signup_otps")
       .update({ attempts: nextAttempts })
       .eq("id", record.id);
+
+      await logForgotOtpFailed({
+      email: cleanEmail,
+      reason: `Incorrect password reset OTP entered (${5 - nextAttempts} attempt(s) left).`,
+    });
+
     return {
       ok: false,
       code: "INVALID_OTP",
@@ -650,10 +704,7 @@ export async function verifyForgotOtpCodeAction(input: {
   }
 
   await admin.from("signup_otps").delete().eq("id", record.id);
-
-
   const resetProofToken = createResetProofToken(cleanEmail);
-
   return { ok: true, accessToken: resetProofToken };
 }
 
@@ -668,6 +719,10 @@ export async function finalizeForgotPasswordAction(input: {
   const cleanEmail = email ? normalizeEmail(email) : "";
 
   if (!newPassword || !isStrongPassword(newPassword)) {
+    await logForgotPasswordError({
+        email: cleanEmail,
+        reason: "Password reset rejected: weak password format.",
+      });
     return {
       ok: false,
       code: "WEAK_PASSWORD",
@@ -686,6 +741,10 @@ export async function finalizeForgotPasswordAction(input: {
 
 
   if (!accessToken || !verifyResetProofToken(accessToken, cleanEmail)) {
+    await logForgotPasswordError({
+      email: cleanEmail,
+      reason: "Password reset rejected: OTP proof token expired or invalid.",
+    });
     return {
       ok: false,
       code: "SESSION_EXPIRED",
@@ -696,6 +755,10 @@ export async function finalizeForgotPasswordAction(input: {
 
   const captchaOk = await verifyGoogleRecaptcha(recaptchaToken);
   if (!captchaOk) {
+    await logForgotPasswordError({
+      email: cleanEmail,
+      reason: "Password reset rejected: reCAPTCHA verification failed.",
+    });
     return {
       ok: false,
       code: "CAPTCHA_FAILED",
@@ -710,6 +773,10 @@ export async function finalizeForgotPasswordAction(input: {
   );
 
   if (listError) {
+    await logForgotPasswordError({
+      email: cleanEmail,
+      reason: "Password reset failed: unable to look up user account.",
+    });
     return {
       ok: false,
       code: "ACCOUNT_LOOKUP_FAILED",
@@ -718,6 +785,10 @@ export async function finalizeForgotPasswordAction(input: {
   }
 
   if (!targetUser) {
+    await logForgotPasswordError({
+      email: cleanEmail,
+      reason: "Password reset failed: user account not found.",
+    });
     return {
       ok: false,
       code: "USER_NOT_FOUND",
@@ -730,12 +801,22 @@ export async function finalizeForgotPasswordAction(input: {
     { password: newPassword }
   );
   if (updateError) {
+    await logForgotPasswordError({
+      userId: targetUser.id,
+      email: cleanEmail,
+      reason: updateError.message || "Failed to update account password.",
+    });
     return {
       ok: false,
       code: "UPDATE_FAILED",
       error: updateError.message,
     };
   }
+
+  await logForgotPasswordSuccess({
+    userId: targetUser.id,
+    email: cleanEmail,
+  });
 
   return { ok: true };
 }

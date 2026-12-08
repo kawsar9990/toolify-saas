@@ -1,0 +1,17 @@
+{
+  "profileShell": {
+    "myAccountTitle": "আমার অ্যাকাউন্ট",
+    "loadingText": "লোড হচ্ছে...",
+    "sections": {
+      "personalInfo": "ব্যক্তিগত তথ্য",
+      "security": "নিরাপত্তা",
+      "usageLimits": "ব্যবহারের সীমা",
+      "history": "ইতিহাস",
+      "manageAccount": "অ্যাকাউন্ট পরিচালনা",
+      "support": "সাপোর্ট",
+      "billing": "বিলিং",
+      "setting": "সেটিংস",
+      "downloads": "ডাউনলোডস"
+    }
+  }
+}

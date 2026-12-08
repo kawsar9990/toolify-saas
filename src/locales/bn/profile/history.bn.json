@@ -1,0 +1,43 @@
+{
+  "historyPage": {
+    "title": "অ্যাক্টিভিটি ও সিকিউরিটি হিস্টোরি",
+    "subtitle": "আপনার সিকিউরিটি ইভেন্ট, ডাউনলোড এবং সর্বশেষ আপডেটগুলো দেখুন।",
+    "clearAllButton": "সব মুছুন",
+    "retentionBefore": "ফ্রি প্ল্যানে অ্যাক্টিভিটি নোটিফিকেশন সর্বোচ্চ",
+    "retentionHighlight": "৩০ দিন",
+    "retentionAfter": "পর্যন্ত সংরক্ষিত থাকে। পুরনো লগগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।",
+    "emptyTitle": "এখনো কোনো অ্যাক্টিভিটি হিস্টোরি নেই",
+    "emptySubtitle": "আপনার লগইন অ্যালার্ট, ওটিপি (OTP) ইভেন্ট, ডাউনলোড এবং নিউজলেটার আপডেট এখানে দেখা যাবে।",
+    "deleteLogAriaLabel": "লগ ডিলিট করুন",
+    "loadingMoreText": "আগের নোটিফিকেশন লোড হচ্ছে...",
+    "loadMoreText": "আগের নোটিফিকেশন দেখুন",
+    "relativeTime": {
+      "justNow": "এইমাত্র",
+      "minutesAgo": "{{count}} মি. আগে",
+      "hoursAgo": "{{count}} ঘণ্টা আগে",
+      "daysAgo": "{{count}} দিন আগে"
+    },
+    "badges": {
+      "download": "ডাউনলোড",
+      "newsletter": "নিউজলেটার",
+      "blocked": "ব্লকড",
+      "securityAlert": "সিকিউরিটি অ্যালার্ট",
+      "security": "সিকিউরিটি"
+    },
+    "alerts": {
+      "deleteSingleTitle": "Delete activity log?",
+      "deleteSingleText": "Remove \"{{title}}\" from your history permanently?",
+      "deleteSingleConfirm": "Delete",
+      "deleteSingleSuccessTitle": "Deleted",
+      "deleteSingleSuccessText": "Activity log has been removed.",
+      "deleteSingleErrorText": "Could not delete this log.",
+      "clearAllTitle": "Clear all history?",
+      "clearAllText": "This will permanently delete all your saved security, download, and newsletter logs.",
+      "clearAllConfirm": "Clear All",
+      "clearAllSuccessTitle": "Cleared",
+      "clearAllSuccessText": "All activity logs have been deleted.",
+      "clearAllErrorText": "Failed to clear activity history.",
+      "errorTitle": "Error"
+    }
+  }
+}

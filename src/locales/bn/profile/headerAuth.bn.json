@@ -1,0 +1,12 @@
+{
+  "headerAuth": {
+    "profileFallbackName": "আমার অ্যাকাউন্ট",
+    "myAccount": "আমার অ্যাকাউন্ট",
+    "settings": "সেটিংস",
+    "membership": "মেম্বারশিপ",
+    "logout": "লগআউট",
+    "loggingOut": "লগআউট হচ্ছে...",
+    "login": "লগইন",
+    "signup": "সাইন আপ"
+  }
+}

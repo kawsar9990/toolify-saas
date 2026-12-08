@@ -1,0 +1,13 @@
+{
+  "loginSuccess": {
+    "title": "Google Sign-In",
+    "summary": "Signed in using Google OAuth."
+  },
+  "loginFailed": {
+    "title": "Google Sign-In Failed",
+    "defaultSummary": "Google OAuth authentication failed."
+  },
+  "loginBlocked": {
+    "title": "Google Sign-In Blocked"
+  }
+}

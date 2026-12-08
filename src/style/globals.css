@@ -11,6 +11,22 @@ body:has(main [data-hide-shell="true"]) .app-shell-header {
 }
 
 
+html[lang="bn"] body {
+  line-height: 1.65;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4 {
+  line-height: 1.4;
+}
+
+html[lang="bn"] button,
+html[lang="bn"] a {
+  line-height: 1.5;
+}
+
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;

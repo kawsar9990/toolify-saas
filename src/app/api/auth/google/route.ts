@@ -2,12 +2,23 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { checkIpBlockStatus } from "@/app/actions/auth-guard";
+import {
+  logGoogleLoginFailed,
+  logGoogleLoginBlocked,
+} from "../../../../utils/history/google-login-logs";
+
 
 export async function GET(request: Request) {
  const origin = process.env.SITE_URL || new URL(request.url).origin;
 
   const ipStatus = await checkIpBlockStatus();
   if (ipStatus.blocked) {
+    await logGoogleLoginBlocked({
+      summary:
+        ipStatus.reason === "permanent"
+          ? "Google sign-in blocked because device IP is permanently blocked."
+          : "Google sign-in blocked because device IP is temporarily blocked.",
+    });
     return NextResponse.redirect(`${origin}/login?blocked=device`);
   }
 
@@ -40,6 +51,9 @@ export async function GET(request: Request) {
   });
 
   if (error || !data.url) {
+    await logGoogleLoginFailed({
+      reason: error?.message || "Failed to initialize Google OAuth sign-in.",
+    });
     return NextResponse.redirect(`${origin}/login?error=google_auth_failed`);
   }
 

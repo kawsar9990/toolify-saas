@@ -299,7 +299,7 @@ return (
         {text("actions.newHerePrefix", FALLBACK_LOGIN.actions.newHerePrefix)}{" "}
         <Link
           href="/signup"
-          className="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+          className="font-semibold hover:underline text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
         >
           {text(
             "actions.createAccountLink",

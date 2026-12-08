@@ -257,7 +257,7 @@ export default function RefundPolicy() {
 
             <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto">
               <Link
-                href="/tools"
+                href="/all-tools"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition-colors hover:bg-indigo-700"
               >
                 <span>

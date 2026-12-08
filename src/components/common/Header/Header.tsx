@@ -89,35 +89,34 @@ return (
             </Link>
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex xl:gap-3">
-            <MembershipButton label={t("nav.membership")} />
-            <LangToggle />
-            <ThemeToggle />
+<div className="hidden items-center gap-2 lg:flex xl:gap-3">
+<MembershipButton label={t("nav.membership")} />
+<LangToggle />
+<ThemeToggle />
 
-            <span className="mx-0.5 h-6 w-px shrink-0 bg-gray-200 dark:bg-gray-700" />
+<span className="mx-0.5 h-6 w-px shrink-0 bg-gray-200 dark:bg-gray-700" />
 
-            <HeaderAuthControls slot="desktop" />
-          </div>
+<HeaderAuthControls slot="desktop" />
+</div>
 
-          <div className="flex items-center gap-2 lg:hidden">
-            <div className="hidden items-center gap-2 sm:flex">
-              <ThemeToggle />
-            </div>
+<div className="flex items-center gap-2 lg:hidden">
+<div className="hidden items-center gap-2 sm:flex">
+<ThemeToggle />
+</div>
 
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-label={t("nav.menu")}
-              aria-expanded={open}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-700 transition active:scale-95 dark:bg-gray-800 dark:text-gray-200"
-            >
-              {open ? <X size={18} /> : <Menu size={18} />}
-            </button>
-
-            <HeaderAuthControls slot="mobile-top" onNavigate={() => setOpen(false)} />
-          </div>
-        </div>
-      </header>
+  <button
+    type="button"
+    onClick={() => setOpen((v) => !v)}
+    aria-label={t("nav.menu")}
+    aria-expanded={open}
+    className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-700 transition active:scale-95 dark:bg-gray-800 dark:text-gray-200"
+  >
+    {open ? <X size={18} /> : <Menu size={18} />}
+  </button>
+  <HeaderAuthControls slot="mobile-top" onNavigate={() => setOpen(false)} />
+</div>
+</div>
+</header>
 
 
 
@@ -130,7 +129,7 @@ return (
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
       onClick={() => setOpen(false)}
-      className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden"
+      className="fixed inset-x-0 top-16 bottom-0 z-[55] bg-black/40 backdrop-blur-[2px] lg:hidden"
       aria-hidden="true"
     />
   )}
@@ -149,7 +148,7 @@ return (
     duration: 0.35,
     ease: [0.22, 1, 0.36, 1],
   }}
-  className="fixed inset-x-0 top-16 z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-100 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900 lg:hidden"
+  className="fixed inset-x-0 top-16 z-[60] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-100 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900 lg:hidden"
 >
 <div className="mx-auto max-w-2xl space-y-4 px-4 py-4 pb-15 sm:px-6 md:pb-6">
   <div className="hidden grid-cols-2 gap-2 md:grid">
@@ -220,44 +219,44 @@ return (
 </AnimatePresence>
 
 
-      <nav className="app-shell-header fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
-        <ul className="grid grid-cols-3">
-          {(
-            [
-              { href: "/", icon: Home, label: t("nav.home") },
-              { href: "/all-tools", icon: LayoutGrid, label: t("nav.tools") },
-            ] as const
-          ).map(({ href, icon: Icon, label }) => {
-            const isActive = pathname === href;
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className={`flex h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors ${
-                    isActive
-                      ? "text-indigo-600 dark:text-indigo-400"
-                      : "text-gray-500 dark:text-gray-400"
-                  }`}
-                >
-                  <span
-                    className={`flex h-7 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${
-                      isActive ? "bg-indigo-100 dark:bg-indigo-500/20" : ""
-                    }`}
-                  >
-                    <Icon size={20} />
-                  </span>
-                  <span className="max-w-full truncate">{label}</span>
-                </Link>
-              </li>
-            );
-          })}
-          <HeaderAuthControls
-            slot="mobile-bottom"
-            onNavigate={() => setOpen(false)}
-          />
-        </ul>
-      </nav>
-    </>
-  );
+    <nav className="app-shell-header fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
+ <ul className="grid grid-cols-3">
+   {(
+     [
+       { href: "/", icon: Home, label: t("nav.home") },
+       { href: "/all-tools", icon: LayoutGrid, label: t("nav.tools") },
+     ] as const
+   ).map(({ href, icon: Icon, label }) => {
+     const isActive = pathname === href;
+     return (
+       <li key={href}>
+         <Link
+           href={href}
+           onClick={() => setOpen(false)}
+           className={`flex h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors ${
+             isActive
+               ? "text-indigo-600 dark:text-indigo-400"
+               : "text-gray-500 dark:text-gray-400"
+           }`}
+         >
+           <span
+             className={`flex h-7 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${
+               isActive ? "bg-indigo-100 dark:bg-indigo-500/20" : ""
+             }`}
+           >
+             <Icon size={20} />
+           </span>
+           <span className="max-w-full truncate">{label}</span>
+         </Link>
+       </li>
+     );
+   })}
+   <HeaderAuthControls
+     slot="mobile-bottom"
+     onNavigate={() => setOpen(false)}
+   />
+ </ul>
+ </nav>
+</>
+);
 }

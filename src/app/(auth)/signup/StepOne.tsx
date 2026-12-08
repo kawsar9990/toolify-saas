@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createBrowserClient } from "@supabase/ssr";
 import {
   Eye,
   EyeOff,
@@ -48,32 +47,7 @@ export default function StepOne({ s }: { s: SignupState }) {
   const handleGoogleSignIn = async () => {
     if (isGoogleLoading) return;
     setIsGoogleLoading(true);
-    try {
-      const supabase = createBrowserClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-      );
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (error) {
-        setFieldErrors((prev) => ({
-          ...prev,
-          submit:
-            error.message || text("errors.googleSignInFailed", FALLBACK_STEP_ONE.errors.googleSignInFailed),
-        }));
-        setIsGoogleLoading(false);
-      }
-    } catch {
-      setFieldErrors((prev) => ({
-        ...prev,
-        submit: text("errors.googleStartFailed", FALLBACK_STEP_ONE.errors.googleStartFailed),
-      }));
-      setIsGoogleLoading(false);
-    }
+    window.location.href = "/api/auth/google";
   };
 
   return (
@@ -541,7 +515,7 @@ export default function StepOne({ s }: { s: SignupState }) {
         )}{" "}
         <Link
           href="/login"
-          className="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+          className="font-semibold hover:underline text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
         >
           {text("actions.logInLink", FALLBACK_STEP_ONE.actions.logInLink)}
         </Link>

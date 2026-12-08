@@ -1,0 +1,13 @@
+{
+  "loginSuccess": {
+    "title": "গুগল সাইন-ইন",
+    "summary": "গুগল ওআউথ (Google OAuth) ব্যবহার করে সাইন-ইন করা হয়েছে।"
+  },
+  "loginFailed": {
+    "title": "গুগল সাইন-ইন ব্যর্থ হয়েছে",
+    "defaultSummary": "গুগল ওআউথ (Google OAuth) অথেনটিকেশন ব্যর্থ হয়েছে।"
+  },
+  "loginBlocked": {
+    "title": "গুগল সাইন-ইন ব্লক করা হয়েছে"
+  }
+}

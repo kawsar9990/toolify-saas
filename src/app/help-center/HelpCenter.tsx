@@ -550,7 +550,7 @@ return (
               </a>
 
               <Link
-                href="/tools"
+                href="/all-tools"
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-5 text-xs font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-sm"
               >
                 <span>

@@ -43,6 +43,25 @@ import enforgotreset from "../locales/en/auth/forgotReset.en.json";
 import bnforgotreset from "../locales/bn/auth/forgotReset.bn.json";
 import enforgototp from "../locales/en/auth/forgotOtp.en.json";
 import bnforgototp from "../locales/bn/auth/forgotOtp.bn.json";
+import enHeaderAuth from "../locales/en/profile/headerAuth.en.json";
+import bnHeaderAuth from "../locales/bn/profile/headerAuth.bn.json";
+import enProfileLayout from "../locales/en/profile/profileShell.en.json";
+import bnProfileLayout from "../locales/bn/profile/profileShell.bn.json";
+import enprofilesetting from "../locales/en/profile/settings.en.json";
+import bnprofilesetting from "../locales/bn/profile/settings.bn.json";
+import ensupport from "../locales/en/profile/support.en.json";
+import bnsupport from "../locales/bn/profile/support.bn.json";
+import enhistory from "../locales/en/profile/history.en.json";
+import bnhistory from "../locales/bn/profile/history.bn.json";
+import enprofileview from "../locales/en/profile/profileView.en.json";
+import bnprofileview from "../locales/bn/profile/profileView.bn.json";
+import enprofileedit from "../locales/en/profile/editProfile.en.json";
+import bnprofileedit from "../locales/bn/profile/editProfile.bn.json";
+import enprofileSecurity from "../locales/en/profile/security.en.json";
+import bnprofileSecurity from "../locales/bn/profile/security.bn.json";
+import enManageAccount from "../locales/en/profile/manageAccount.en.json";
+import bnManageAccount from "../locales/bn/profile/manageAccount.bn.json";
+
 
 
 if (!i18n.isInitialized) {
@@ -71,6 +90,15 @@ if (!i18n.isInitialized) {
         forgotcaptcha: enforgotcap,
         forgotreset: enforgotreset,
         forgototp: enforgototp,
+        headerauth: enHeaderAuth,
+        profileShell: enProfileLayout,
+        settings: enprofilesetting,
+        support: ensupport,
+        history: enhistory,
+        profileView: enprofileview,
+        profileEdit: enprofileedit,
+        profileSecurity: enprofileSecurity,
+        manageAccountView: enManageAccount,
       },
       bn: {
         translation: bnCommon,
@@ -95,13 +123,24 @@ if (!i18n.isInitialized) {
         forgotcaptcha: bnforgotcap,
         forgotreset: bnforgotreset,
         forgototp: bnforgototp,
+        headerauth: bnHeaderAuth,
+        profileShell: bnProfileLayout,
+        settings: bnprofilesetting,
+        support: bnsupport,
+        history: bnhistory,
+        profileView: bnprofileview,
+        profileEdit: bnprofileedit,
+        profileSecurity: bnprofileSecurity,
+        manageAccountView: bnManageAccount,
       },
     },
     defaultNS: "translation",
     ns: ["translation", "common", "faq", "toolslider", "toolcategory",
        "cookiepolicy", "privacypolicy", "terms", "refundpolicy", "about",
         "showus", "auth", "signupone", "signuptwo", "signupOtp",
-        "authblock", "login", "contact", "forgotcaptcha", "forgotreset", "forgototp"],
+        "authblock", "login", "contact", "forgotcaptcha", "forgotreset", "forgototp",
+      "headerauth", "profileShell", "settings", "support", "history", "profileView",
+      "profileEdit", "profileSecurity", "helpcenter", "manageAccountView"],
     lng: "en",
     fallbackLng: "en",
     interpolation: {

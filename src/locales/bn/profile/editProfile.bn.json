@@ -1,0 +1,42 @@
+{
+  "editProfilePage": {
+    "title": "প্রোফাইল এডিট করুন",
+    "subtitle": "নতুন অ্যাভাটার আপলোড করুন, আপনার নাম আপডেট করুন এবং তথ্য পরিচালনা করুন।",
+    "backToInfoButton": "তথ্যে ফিরে যান",
+    "avatarTitle": "অ্যাভাটার ছবি",
+    "avatarHint": "JPG, PNG অথবা WebP (সর্বোচ্চ ৩MB)।",
+    "uploadAvatarTitle": "অ্যাভাটার আপলোড করুন",
+    "chooseAvatarButton": "অ্যাভাটার বাছুন",
+    "removeAvatarButton": "সরান",
+    "cancelButton": "বাতিল",
+    "savingButton": "সেভ হচ্ছে...",
+    "saveChangesButton": "পরিবর্তন সেভ করুন",
+    "fields": {
+      "firstNameLabel": "নামের প্রথম অংশ *",
+      "firstNamePlaceholder": "নামের প্রথম অংশ",
+      "lastNameLabel": "নামের শেষ অংশ *",
+      "lastNamePlaceholder": "নামের শেষ অংশ",
+      "emailLabel": "ইমেইল *",
+      "phoneLabel": "ফোন *",
+      "phonePlaceholder": "+৮৮০ ১৭XXXXXXXX",
+      "genderLabel": "লিঙ্গ *",
+      "genderSelectPlaceholder": "লিঙ্গ নির্বাচন করুন",
+      "genderMale": "পুরুষ",
+      "genderFemale": "মহিলা",
+      "genderOther": "অন্যান্য",
+      "nationalityLabel": "জাতীয়তা *",
+      "nationalityPlaceholder": "বাংলাদেশি"
+    },
+    "alerts": {
+      "invalidFileTitle": "ভুল ফাইল",
+      "invalidFileText": "অনুগ্রহ করে একটি সঠিক ছবি (JPG, PNG, WebP) নির্বাচন করুন।",
+      "fileTooLargeTitle": "ফাইল অনেক বড়",
+      "fileTooLargeText": "ছবির সাইজ ৩MB বা তার কম হতে হবে।",
+      "saveSuccessTitle": "প্রোফাইল সফলভাবে আপডেট হয়েছে",
+      "saveFailedTitle": "ব্যর্থ হয়েছে",
+      "saveFailedDefaultText": "প্রোফাইল সেভ করা যায়নি।",
+      "errorTitle": "ত্রুটি",
+      "unexpectedErrorText": "সেভ করার সময় একটি সমস্যা হয়েছে।"
+    }
+  }
+}

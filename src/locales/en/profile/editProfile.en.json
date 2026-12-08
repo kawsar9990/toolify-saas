@@ -1,0 +1,42 @@
+{
+  "editProfilePage": {
+    "title": "Edit Profile",
+    "subtitle": "Upload a new avatar, update your name, and manage your details.",
+    "backToInfoButton": "Back to Info",
+    "avatarTitle": "Avatar Photo",
+    "avatarHint": "JPG, PNG or WebP (Max 3MB).",
+    "uploadAvatarTitle": "Upload avatar",
+    "chooseAvatarButton": "Choose Avatar",
+    "removeAvatarButton": "Remove",
+    "cancelButton": "Cancel",
+    "savingButton": "Saving...",
+    "saveChangesButton": "Save Changes",
+    "fields": {
+      "firstNameLabel": "First Name *",
+      "firstNamePlaceholder": "First name",
+      "lastNameLabel": "Last Name *",
+      "lastNamePlaceholder": "Last name",
+      "emailLabel": "Email *",
+      "phoneLabel": "Phone *",
+      "phonePlaceholder": "+880 17XXXXXXXX",
+      "genderLabel": "Gender *",
+      "genderSelectPlaceholder": "Select Gender",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "genderOther": "Other",
+      "nationalityLabel": "Nationality *",
+      "nationalityPlaceholder": "Bangladeshi"
+    },
+    "alerts": {
+      "invalidFileTitle": "Invalid File",
+      "invalidFileText": "Please choose a valid image (JPG, PNG, WebP).",
+      "fileTooLargeTitle": "File Too Large",
+      "fileTooLargeText": "Image size must be 3MB or less.",
+      "saveSuccessTitle": "Profile Update Successfully",
+      "saveFailedTitle": "Failed",
+      "saveFailedDefaultText": "Could not save profile.",
+      "errorTitle": "Error",
+      "unexpectedErrorText": "Something went wrong while saving."
+    }
+  }
+}
