@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getToolMetaBySlug } from "@/data/Tools/all-tools";
 import { loadToolComponent, loadToolMetadata } from "@/Tools";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
-
+import ToolAccessGate from "@/components/tools/ToolAccessGate";
+import { getUserQuotaStatus } from "@/app/actions/quota";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -25,15 +27,14 @@ export async function generateMetadata({
       description: toolInfo.description.en,
     };
   }
-
   return {
     title: "Tool Not Found | Toolify",
   };
 }
 
 async function ToolRenderer({ params }: ToolPageProps) {
+  await connection();
   const { slug } = await params;
-
   const toolInfo = getToolMetaBySlug(slug);
   const ToolComponent = await loadToolComponent(slug);
 
@@ -45,22 +46,21 @@ async function ToolRenderer({ params }: ToolPageProps) {
     ? `/categories/${encodeURIComponent(toolInfo.categorySlug)}`
     : "/";
 
+  const quotaStatus = await getUserQuotaStatus();
+  const isPro = quotaStatus.isPro;
+
   return (
     <div data-hide-shell="true">
-      <ToolComponent backHref={backHref} />
+      <ToolAccessGate slug={slug} isPro={isPro} backHref={backHref}>
+        <ToolComponent backHref={backHref} />
+      </ToolAccessGate>
     </div>
   );
 }
 
 export default function SingleToolPage({ params }: ToolPageProps) {
   return (
-    <Suspense
-      fallback={
-        <>
-        <ToolLoader />
-        </>
-      }
-    >
+    <Suspense fallback={<ToolLoader />}>
       <ToolRenderer params={params} />
     </Suspense>
   );

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import MembershipPage from "./Membership";
+
 
 export const metadata: Metadata = {
 title: "Membership | Toolify", 
@@ -11,6 +13,7 @@ export default function page(){
 
 return(
 <>
+<MembershipPage />
 </>
 )
 }

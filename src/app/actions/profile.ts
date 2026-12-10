@@ -13,6 +13,9 @@ export interface RealProfileData {
   nationality: string;
   gender: string;
   avatarUrl: string | null;
+  planTier: "free" | "pro";
+  planCycle: string | null;
+  proExpiresAt: string | null;
 }
 
 function cleanText(value: unknown): string | null {
@@ -32,6 +35,9 @@ export async function fetchProfileInfoAction(): Promise<{
     nationality: "None",
     gender: "None",
     avatarUrl: null,
+    planTier: "free",
+    planCycle: null,
+    proExpiresAt: null,
   };
 
   try {
@@ -64,7 +70,9 @@ export async function fetchProfileInfoAction(): Promise<{
     try {
       const { data } = await supabase
         .from("profiles")
-        .select("first_name, last_name, phone, gender, nationality, avatar_url")
+        .select(
+          "first_name, last_name, phone, gender, nationality, avatar_url, plan_tier, plan_cycle, pro_expires_at"
+        )
         .eq("id", user.id)
         .maybeSingle();
       profileRow = data;
@@ -108,6 +116,15 @@ export async function fetchProfileInfoAction(): Promise<{
       cleanText(meta.picture) ||
       null;
 
+    const rawTier = cleanText(profileRow?.plan_tier);
+    const proExpiresAt = cleanText(profileRow?.pro_expires_at);
+    const isExpired =
+      proExpiresAt !== null && new Date(proExpiresAt).getTime() < Date.now();
+    const planTier: "free" | "pro" =
+      rawTier === "pro" && !isExpired ? "pro" : "free";
+    const planCycle =
+      planTier === "pro" ? cleanText(profileRow?.plan_cycle) : null;
+
     return {
       ok: true,
       data: {
@@ -117,6 +134,9 @@ export async function fetchProfileInfoAction(): Promise<{
         nationality,
         gender,
         avatarUrl,
+        planTier,
+        planCycle,
+        proExpiresAt: planTier === "pro" ? proExpiresAt : null,
       },
     };
   } catch {

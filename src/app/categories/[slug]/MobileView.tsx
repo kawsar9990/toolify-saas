@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ToolItemData } from "@/types/all-tool";
 import type { SupportedLang } from "@/types/tool-categories";
-import ToolIcon from "./ToolIcon";
+import ToolIcon from "../../../components/tools/ToolIcon";
 
 interface CategoryMobileViewProps {
   tools: ToolItemData[];

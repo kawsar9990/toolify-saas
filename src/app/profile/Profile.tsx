@@ -10,6 +10,7 @@ import {
   Globe,
   VenusAndMars,
   PencilLine,
+  Crown,
 } from "lucide-react";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 import {
@@ -28,6 +29,9 @@ const DEFAULT_PROFILE: RealProfileData = {
   nationality: "None",
   gender: "None",
   avatarUrl: null,
+  planTier: "free",
+  planCycle: null,
+  proExpiresAt: null,
 };
 
 export default function ProfilePage() {
@@ -78,6 +82,8 @@ export default function ProfilePage() {
         ? profileData.email.charAt(0).toUpperCase()
         : "N";
 
+  const isPro = profileData.planTier === "pro";
+
   return (
     <div className="space-y-5">
       {isNavigating && (
@@ -93,7 +99,7 @@ export default function ProfilePage() {
         </div>
       )}
 
- 
+     
       <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex items-center gap-4 min-w-0">
           {profileData.avatarUrl ? (
@@ -107,15 +113,32 @@ export default function ProfilePage() {
               {avatarLetter}
             </div>
           )}
-
+          
+                    
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
-              {formatFieldValue(profileData.fullName)}
-            </h2>
-            <p className="truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
+                {formatFieldValue(profileData.fullName)}
+              </h2>
+                  
+              {!loading &&
+                (isPro ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white shadow-xs">
+                    <Crown className="h-3 w-3" />
+                    PRO
+                  </span>
+                ) : (
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    FREE
+                  </span>
+                ))}
+            </div>
+              
+            <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
               {formatFieldValue(profileData.email)}
             </p>
           </div>
+
         </div>
 
         <Link
@@ -130,7 +153,7 @@ export default function ProfilePage() {
         </Link>
       </div>
 
-
+      
       <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
         <div className="border-b border-slate-200/80 pb-3.5 dark:border-slate-800">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">

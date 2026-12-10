@@ -159,7 +159,7 @@ export default function HeaderAuthControls({
           </Link>
 
           <Link
-            href="/profile/membership"
+            href="/membership"
             onClick={() => {
               setDropdownOpen(false);
               onNavigate?.();

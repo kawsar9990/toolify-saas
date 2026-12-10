@@ -11,16 +11,28 @@ export const TURNSTILE_SITE_KEY =
 
 const REMEMBER_EMAIL_KEY = "toolify_remember_email";
 
+
+function getSafeNextPath(): string {
+  if (typeof window === "undefined") return "/";
+  const params = new URLSearchParams(window.location.search);
+  const rawNext = params.get("next")?.trim();
+  if (!rawNext) return "/";
+  if (rawNext.startsWith("/") && !rawNext.startsWith("//")) {
+    return rawNext;
+  }
+  return "/";
+}
+
+
+
 export function useLogin() {
   const router = useRouter();
   const { refreshAuth } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-
   const [showEmail, setShowEmail] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
-
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileError, setTurnstileError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -121,7 +133,8 @@ export function useLogin() {
       
       await refreshAuth();
       notify.success("Logged in successfully!");
-      router.replace("/");
+      const targetPath = getSafeNextPath();
+      router.replace(targetPath);
       router.refresh();
     } catch {
       notify.warning("Network error occurred. Please try again.");
@@ -130,7 +143,12 @@ export function useLogin() {
   };
 
   const handleGoogleLogin = useCallback(() => {
-    window.location.href = "/api/auth/google";
+    const targetPath = getSafeNextPath();
+    if (targetPath !== "/") {
+      window.location.href = `/api/auth/google?next=${encodeURIComponent(targetPath)}`;
+    } else {
+      window.location.href = "/api/auth/google";
+    }
   }, []);
 
   return {

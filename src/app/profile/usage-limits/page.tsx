@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import UsageLimitPage from "./UsageLimit";
+
 
 export const metadata: Metadata = {
 title: "Usage Limits | Toolify", 
@@ -11,6 +13,7 @@ export default function page(){
 
 return(
 <>
+<UsageLimitPage />
 </>
 )
 }

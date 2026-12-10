@@ -1,0 +1,72 @@
+{
+  "manualCheckoutPage": {
+    "suspenseLoading": "লোড হচ্ছে...",
+    "success": {
+      "thankYouTitle": "ধন্যবাদ!",
+      "submittedSubtitle": "আপনার পেমেন্টের তথ্য সফলভাবে জমা দেওয়া হয়েছে।",
+      "amountLabel": "পরিমাণ",
+      "planLabel": "প্ল্যান",
+      "planMonthly": "প্রো মাসিক",
+      "planYearly": "প্রো বাৎসরিক",
+      "paymentMethodLabel": "পেমেন্ট মাধ্যম",
+      "senderNumberLabel": "প্রেরকের নম্বর",
+      "transactionIdLabel": "ট্রানজ্যাকশন আইডি",
+      "whatHappensNextTitle": "এরপর কী হবে",
+      "steps": [
+        {
+          "title": "পেমেন্ট জমা হয়েছে",
+          "text": "আমরা আপনার তথ্য পেয়েছি।"
+        },
+        {
+          "title": "যাচাইকরণ চলছে",
+          "text": "আমাদের টিম আপনার ট্রানজ্যাকশন যাচাই করছে।"
+        },
+        {
+          "title": "প্রো সক্রিয় হবে",
+          "text": "যাচাইয়ের পর আপনার অ্যাকাউন্ট আপগ্রেড করা হবে।"
+        }
+      ],
+      "verificationNotice": "আমরা আপনার ট্রানজ্যাকশন আইডি আমাদের রেকর্ডের সাথে মেলাচ্ছি। পেমেন্ট যাচাই সম্পন্ন হলে শীঘ্রই আপনার অ্যাকাউন্ট সক্রিয় হবে। আপনাকে পুনরায় পেমেন্ট বা সাবমিট করতে হবে না।",
+      "backToProfileButton": "প্রোফাইলে ফিরে যান"
+    },
+    "form": {
+      "headerTitle": "প্রো-তে আপগ্রেড করুন",
+      "headerSubtitle": "নিচের নম্বরে টাকা পাঠান, তারপর আপনার ট্রানজ্যাকশন আইডি (TrxID) জমা দিন।",
+      "step1Title": "আপনার প্ল্যান নির্বাচন করুন",
+      "cycleMonthly": "মাসিক",
+      "cycleYearly": "বাৎসরিক",
+      "discountBadgeTemplate": "{{percent}}% ছাড়",
+      "perMonthText": "প্রতি মাস",
+      "perYearText": "প্রতি বছর",
+      "step2Title": "টাকা পাঠান",
+      "sendMoneySubtitleTemplate": "{{method}} পার্সোনাল · সেন্ড মানি",
+      "copyButton": "কপি",
+      "copiedButton": "কপি হয়েছে",
+      "copyFailedError": "কপি করা যায়নি। অনুগ্রহ করে নম্বরটি নিজে কপি করুন।",
+      "amountToSendLabel": "পাঠানোর পরিমাণ:",
+      "step3Title": "আপনার পেমেন্ট নিশ্চিত করুন",
+      "senderInputLabel": "প্রেরকের নম্বর",
+      "senderInputTitle": "১১ সংখ্যার মোবাইল নম্বর লিখুন, যেমন: 01712345678",
+      "senderInputPlaceholder": "01XXXXXXXXX",
+      "senderInputHint": "যে নম্বর থেকে আপনি টাকা পাঠিয়েছেন।",
+      "trxIdInputLabel": "ট্রানজ্যাকশন আইডি (TrxID)",
+      "trxIdInputPlaceholder": "যেমন: 9H7G6F5D4S",
+      "trxIdInputHint": "এটি কনফার্মেশন এসএমএস বা অ্যাপে পাবেন।",
+      "submitFailedDefaultError": "আপনার পেমেন্ট জমা দেওয়া যায়নি।",
+      "submittingButton": "জমা হচ্ছে...",
+      "confirmPaymentButtonTemplate": "পেমেন্ট নিশ্চিত করুন · {{amount}}",
+      "afterConfirmTitle": "নিশ্চিত করার পর",
+      "afterConfirmDescription": "আমরা আপনার ট্রানজ্যাকশন আইডি আমাদের পেমেন্ট রেকর্ডের সাথে মেলাব। যাচাই সম্পন্ন হলে শীঘ্রই আপনার প্রো অ্যাকাউন্ট সক্রিয় করা হবে।"
+    },
+    "summary": {
+      "badgeTitle": "প্রো মেম্বারশিপ",
+      "perMonthSuffix": "/ মাস",
+      "perYearSuffix": "/ বছর",
+      "planRowLabel": "প্ল্যান",
+      "paymentMethodRowLabel": "পেমেন্ট মাধ্যম",
+      "totalRowLabel": "মোট",
+      "noteVerification": "আমাদের টিম আপনার পেমেন্ট যাচাই করার পর প্রো সক্রিয় করা হবে।",
+      "noteSecurity": "আমরা কখনোই আপনার পিন বা ওটিপি (OTP) চাইব না।"
+    }
+  }
+}

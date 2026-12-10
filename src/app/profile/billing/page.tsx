@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BillingPage from "./Billing";
+
 
 export const metadata: Metadata = {
 title: "Billing | Toolify", 
@@ -11,6 +13,7 @@ export default function page(){
 
 return(
 <>
+<BillingPage />
 </>
 )
 }

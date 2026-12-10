@@ -61,6 +61,14 @@ import enprofileSecurity from "../locales/en/profile/security.en.json";
 import bnprofileSecurity from "../locales/bn/profile/security.bn.json";
 import enManageAccount from "../locales/en/profile/manageAccount.en.json";
 import bnManageAccount from "../locales/bn/profile/manageAccount.bn.json";
+import enmembershipCheckoutPage from "../locales/en/Membership/membershipCheckoutPage.en.json";
+import bnmembershipCheckoutPage from "../locales/bn/Membership/membershipCheckoutPage.bn.json";
+import enusageLimit from "../locales/en/profile/usageLimit.en.json";
+import bnusageLimit from "../locales/bn/profile/usageLimit.bn.json";
+import enbilling from "../locales/en/profile/billing.en.json";
+import bnbilling from "../locales/bn/profile/billing.bn.json";
+import enmanualCheckout from "../locales/en/Membership/manualCheckout.en.json";
+import bnmanualCheckout from "../locales/bn/Membership/manualCheckout.bn.json";
 
 
 
@@ -99,6 +107,10 @@ if (!i18n.isInitialized) {
         profileEdit: enprofileedit,
         profileSecurity: enprofileSecurity,
         manageAccountView: enManageAccount,
+        membershipCheckoutPage: enmembershipCheckoutPage,
+        usageLimit: enusageLimit,
+        billing: enbilling,
+        manualCheckout: enmanualCheckout
       },
       bn: {
         translation: bnCommon,
@@ -132,6 +144,10 @@ if (!i18n.isInitialized) {
         profileEdit: bnprofileedit,
         profileSecurity: bnprofileSecurity,
         manageAccountView: bnManageAccount,
+        membershipCheckoutPage: bnmembershipCheckoutPage,
+        usageLimit: bnusageLimit,
+        billing: bnbilling,
+        manualCheckout: bnmanualCheckout,
       },
     },
     defaultNS: "translation",
@@ -140,7 +156,8 @@ if (!i18n.isInitialized) {
         "showus", "auth", "signupone", "signuptwo", "signupOtp",
         "authblock", "login", "contact", "forgotcaptcha", "forgotreset", "forgototp",
       "headerauth", "profileShell", "settings", "support", "history", "profileView",
-      "profileEdit", "profileSecurity", "helpcenter", "manageAccountView"],
+      "profileEdit", "profileSecurity", "helpcenter", "manageAccountView",
+     "membershipCheckoutPage", "usageLimit", "billing", "manualCheckout"],
     lng: "en",
     fallbackLng: "en",
     interpolation: {

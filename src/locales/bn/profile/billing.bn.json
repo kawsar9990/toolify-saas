@@ -1,0 +1,33 @@
+{
+  "billingPage": {
+    "subscriptionCard": {
+      "proPlanTitle": "টুলিফাই প্রো প্ল্যান",
+      "freePlanTitle": "ফ্রি টিয়ার",
+      "activeBadge": "সক্রিয়",
+      "freeBadge": "ফ্রি",
+      "billingCycleTemplate": "বিলিং চক্র: {{cycle}}",
+      "cycleYearly": "বাৎসরিক",
+      "cycleMonthly": "মাসিক",
+      "validUntilTemplate": " • মেয়াদ {{date}} পর্যন্ত",
+      "freeSubtitle": "প্রো-এর মাধ্যমে আনলিমিটেড টুলস, আল্ট্রা এইচডি এবং বিজ্ঞাপনমুক্ত সুবিধা আনলক করুন।",
+      "viewPlansButton": "প্ল্যানসমূহ দেখুন",
+      "upgradeToProButton": "প্রো-তে আপগ্রেড করুন"
+    },
+    "historySection": {
+      "title": "পেমেন্ট ও অ্যাক্টিভেশন হিস্টোরি",
+      "emptyTitle": "এখনো কোনো পেমেন্ট রেকর্ড নেই",
+      "emptySubtitle": "আপনার সাবস্ক্রিপশন ইনভয়েস এবং অ্যাক্টিভেশনগুলো এখানে দেখা যাবে।",
+      "tableHeaders": {
+        "date": "তারিখ",
+        "plan": "প্ল্যান",
+        "transactionId": "ট্রানজ্যাকশন আইডি",
+        "amount": "পরিমাণ",
+        "status": "অবস্থা"
+      },
+      "statusLabels": {
+        "paid": "পরিশোধিত",
+        "pending": "অপেক্ষমাণ"
+      }
+    }
+  }
+}

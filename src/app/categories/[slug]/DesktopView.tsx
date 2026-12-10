@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ToolItemData } from "@/types/all-tool";
 import type { SupportedLang } from "@/types/tool-categories";
-import ToolIcon from "./ToolIcon";
+import ToolIcon from "../../../components/tools/ToolIcon";
 
 interface CategoryDesktopViewProps {
   tools: ToolItemData[];

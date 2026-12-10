@@ -1,0 +1,30 @@
+{
+  "usageLimitPage": {
+    "header": {
+      "title": "ব্যবহারের সীমা ও কোটা",
+      "proSubtitle": "সব টুলে আনলিমিটেড অ্যাক্সেস।",
+      "freeSubtitleTemplate": "প্রতি ২৪ ঘণ্টায় {{minutes}} মিনিট ফ্রি ব্যবহারের সুবিধা।",
+      "manageBillingButton": "বিলিং পরিচালনা করুন",
+      "upgradeToProButton": "প্রো-তে আপগ্রেড করুন"
+    },
+    "proCard": {
+      "badge": "প্রো সক্রিয়",
+      "title": "আনলিমিটেড টুল অ্যাক্সেস",
+      "limitPillTemplate": "কোনো {{minutes}}-মিনিটের সীমা নেই",
+      "dailyLimitLabel": "দৈনিক সময়ের সীমা",
+      "dailyLimitValue": "আনলিমিটেড",
+      "downloadsLabel": "এইচডি / প্রো ডাউনলোড",
+      "downloadsValue": "আনলকড",
+      "adsLabel": "বিজ্ঞাপন",
+      "adsValue": "বিজ্ঞাপনমুক্ত"
+    },
+    "freeCard": {
+      "badge": "ফ্রি",
+      "title": "২৪-ঘণ্টার কোটা উইন্ডো",
+      "remainingTimeLabel": "অবশিষ্ট সময়",
+      "usedLabelTemplate": "ব্যবহৃত: {{used}}",
+      "totalLabelTemplate": "মোট: {{total}} ({{percent}}%)",
+      "resetNotice": "প্রতি ২৪ ঘণ্টায় স্বয়ংক্রিয়ভাবে রিসেট হয় (Supabase-এর মাধ্যমে সার্ভার-সাইডে নিয়ন্ত্রিত)।"
+    }
+  }
+}
