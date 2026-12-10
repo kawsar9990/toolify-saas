@@ -18,10 +18,77 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://toolify-saas.netlify.app";
+
 export const metadata: Metadata = {
-  title: "Toolify | Fast & Smart Online Tools Workspace",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Toolify | Fast & Smart Online Tools Workspace",
+    template: "%s | Toolify",
+  },
   description:
     "Unlock a premium workspace of advanced online utilities, smart calculators, and precision tools designed for effortless speed across web and mobile.",
+  keywords: [
+    "online tools",
+    "free web utilities",
+    "smart calculators",
+    "toolify",
+    "tool",
+    "multi tool web",
+    "Tool Web",
+    "all Tool",
+    "tools",
+    "Kawsar Ahmed",
+    "Kawsar9990",
+    "saas",
+    "next js",
+    "Project",
+    "tool web",
+    "developer tools",
+    "PDF tools",
+    "image converter",
+    "password generator",
+    "Toolify",
+  ],
+  authors: [{ name: "Toolify" }],
+  creator: "Toolify",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "Toolify",
+    title: "Toolify | Fast & Smart Online Tools Workspace",
+    description:
+      "Unlock a premium workspace of advanced online utilities, smart calculators, and precision tools designed for effortless speed.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Toolify - Fast & Smart Online Tools Workspace",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Toolify | Fast & Smart Online Tools Workspace",
+    description:
+      "Unlock a premium workspace of advanced online utilities, smart calculators, and precision tools.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
