@@ -18,10 +18,9 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://toolify-saas.netlify.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL("https://toolify-saas.netlify.app"),
   title: {
     default: "Toolify | Fast & Smart Online Tools Workspace",
     template: "%s | Toolify",
@@ -50,15 +49,15 @@ export const metadata: Metadata = {
     "password generator",
     "Toolify",
   ],
-  authors: [{ name: "Toolify" }],
-  creator: "Toolify",
-  alternates: {
-    canonical: "/",
-  },
+  authors: [{ name: "Kawsar Ahmed" }],
+  creator: "Kawsar Ahmed",
+  publisher: "Kawsar Ahmed",
+  applicationName: "Toolify",
+  category: "technology",
+
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
     siteName: "Toolify",
     title: "Toolify | Fast & Smart Online Tools Workspace",
     description:
@@ -79,6 +78,12 @@ export const metadata: Metadata = {
       "Unlock a premium workspace of advanced online utilities, smart calculators, and precision tools.",
     images: ["/og-image.png"],
   },
+
+  icons: {
+  icon: "/favicon.ico",
+  apple: "/apple-touch-icon.png",
+  },
+
   robots: {
     index: true,
     follow: true,
@@ -87,6 +92,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
