@@ -143,7 +143,7 @@ export default function About() {
                   <img
                     src={CLOUDINARY_PROFILE_IMG}
                     alt={text("creatorName", FALLBACK_ABOUT.creatorName)}
-                    className="h-12 w-12 shrink-0 rounded-xl border border-indigo-200/70 object-cover dark:border-indigo-500/30 sm:h-14 sm:w-14"
+                    className="h-12 w-12 shrink-0 rounded-xl border border-indigo-200/70 bg-white object-cover object-top dark:border-indigo-500/30 dark:bg-gray-900 sm:h-14 sm:w-14"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-bold text-gray-900 dark:text-white sm:text-sm">
@@ -160,17 +160,17 @@ export default function About() {
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-50 dark:border-gray-800 dark:bg-gray-800/60">
-                <div className="relative aspect-16/10 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                <div className="relative flex w-full items-center justify-center overflow-hidden bg-gray-50 p-2 dark:bg-gray-800/60 sm:p-2.5">
                   <img
                     src={HOME_PAGE_PREVIEW_IMG}
                     alt={text(
                       "homePreviewTitle",
                       FALLBACK_ABOUT.homePreviewTitle
                     )}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                    className="h-auto max-h-[250px] w-full rounded-xl object-contain transition-transform duration-300 hover:scale-[1.01]"
                   />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:flex-nowrap sm:p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200/70 p-3 dark:border-gray-800 sm:flex-nowrap sm:p-3.5">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
                       <LayoutTemplate

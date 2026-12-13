@@ -5,6 +5,8 @@ import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@/lib/notify";
 import { AuthProvider } from "@/context/AuthContext";
 import { SwalProvider } from "@/context/SwalContext";
+import CookieConsent from "@/components/Popup/CookieConsent";
+import { PwaRegister } from "@/components/PWA/PwaRegister";
 import i18n from "@/lib/i18n";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -18,6 +20,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
         >
           <AuthProvider>
           <SwalProvider>
+          <PwaRegister />
+          <CookieConsent privacyUrl="/privacy-policy"/>
           {children}
           <ToastProvider />
           </SwalProvider> 

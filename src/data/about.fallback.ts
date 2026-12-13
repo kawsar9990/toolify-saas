@@ -4,7 +4,7 @@ export const CLOUDINARY_PROFILE_IMG =
   "https://res.cloudinary.com/dkmzakgx2/image/upload/v1795189789/28491541824_amij0t.jpg";
 
 export const HOME_PAGE_PREVIEW_IMG =
-  "https://res.cloudinary.com/dkmzakgx2/image/upload/v1795190894/preview_to11nm.webp";
+  "https://res.cloudinary.com/dkmzakgx2/image/upload/v1796963730/toolify-cover-banner_vzwx0l.png";
 
 export const FALLBACK_ABOUT: AboutFallback = {
   badge: "About Toolify & Creator",

@@ -21,6 +21,7 @@ const hindSiliguri = Hind_Siliguri({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toolify-saas.netlify.app"),
+  manifest: "/manifest.json",
   title: {
     default: "Toolify | Fast & Smart Online Tools Workspace",
     template: "%s | Toolify",
@@ -54,6 +55,12 @@ export const metadata: Metadata = {
   publisher: "Kawsar Ahmed",
   applicationName: "Toolify",
   category: "technology",
+
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Toolify",
+  },
 
   openGraph: {
     type: "website",

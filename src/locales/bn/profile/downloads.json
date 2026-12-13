@@ -1,0 +1,44 @@
+{
+  "page": {
+    "title": "Toolify ইনস্টল করুন ও ডাউনলোড দেখুন",
+    "subtitle": "Toolify-কে অ্যাপের মতো ইনস্টল করুন এবং আপনার সব ডাউনলোড এক জায়গায় পান।",
+    "downloadLabel": "প্যাকেজ ডাউনলোড করুন"
+  },
+  "install": {
+    "badge": "Toolify অ্যাপ",
+    "title": "Toolify ইনস্টল করুন",
+    "description": "Toolify হোম স্ক্রিন বা ডেস্কটপে যোগ করুন এবং এক ট্যাপে খুলুন, আলাদা ব্রাউজার ট্যাবের দরকার নেই।",
+    "ariaLabel": "অ্যাপ ইনস্টল ও ডাউনলোড",
+    "installBtn": "অ্যাপ ইনস্টল করুন",
+    "installing": "ইনস্টল হচ্ছে...",
+    "iosBtn": "iOS-এ ইনস্টল করুন",
+    "iosHide": "iOS ধাপ লুকান",
+    "installed": "ইনস্টল করা হয়েছে",
+    "installNow": "এখনই ইনস্টল করুন",
+    "downloadLabel": "ডাউনলোড",
+    "preparing": "প্রস্তুত হচ্ছে...",
+    "iosGuide": {
+      "before": "Safari-তে ",
+      "share": "Share",
+      "middle": " ট্যাপ করুন, ",
+      "addToHome": "Add to Home Screen",
+      "afterMiddle": " বেছে নিন, তারপর ",
+      "add": "Add",
+      "end": " ট্যাপ করুন।"
+    },
+    "errors": {
+      "installPrompt": "ইনস্টল প্রম্পট খোলা যায়নি। আবার চেষ্টা করুন।",
+      "download": "ডাউনলোড শুরু করা যায়নি। আবার চেষ্টা করুন।"
+    }
+  },
+  "features": {
+    "instant": {
+      "title": "সাথে সাথে খোলে",
+      "description": "Toolify নিজস্ব উইন্ডোতে চালু করুন এবং পছন্দের টুলে সরাসরি যান।"
+    },
+    "organized": {
+      "title": "ডাউনলোড, গোছানো",
+      "description": "আপনার কনভার্ট ও এক্সপোর্ট করা ফাইল অ্যাপের পাশেই সহজে খুঁজে পাবেন।"
+    }
+  }
+}

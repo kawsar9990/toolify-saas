@@ -69,6 +69,9 @@ import enbilling from "../locales/en/profile/billing.en.json";
 import bnbilling from "../locales/bn/profile/billing.bn.json";
 import enmanualCheckout from "../locales/en/Membership/manualCheckout.en.json";
 import bnmanualCheckout from "../locales/bn/Membership/manualCheckout.bn.json";
+import endownloads from "../locales/en/profile/downloads.json";
+import bndownloads from "../locales/bn/profile/downloads.json";
+
 
 
 
@@ -110,7 +113,8 @@ if (!i18n.isInitialized) {
         membershipCheckoutPage: enmembershipCheckoutPage,
         usageLimit: enusageLimit,
         billing: enbilling,
-        manualCheckout: enmanualCheckout
+        manualCheckout: enmanualCheckout,
+        downloads: endownloads,
       },
       bn: {
         translation: bnCommon,
@@ -148,6 +152,7 @@ if (!i18n.isInitialized) {
         usageLimit: bnusageLimit,
         billing: bnbilling,
         manualCheckout: bnmanualCheckout,
+        downloads: bndownloads,
       },
     },
     defaultNS: "translation",
@@ -157,7 +162,7 @@ if (!i18n.isInitialized) {
         "authblock", "login", "contact", "forgotcaptcha", "forgotreset", "forgototp",
       "headerauth", "profileShell", "settings", "support", "history", "profileView",
       "profileEdit", "profileSecurity", "helpcenter", "manageAccountView",
-     "membershipCheckoutPage", "usageLimit", "billing", "manualCheckout"],
+     "membershipCheckoutPage", "usageLimit", "billing", "manualCheckout", "downloads"],
     lng: "en",
     fallbackLng: "en",
     interpolation: {

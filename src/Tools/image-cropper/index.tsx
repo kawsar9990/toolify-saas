@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 import { useImageCropper } from "./ImageCropLogic";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
+import ToolAdModal from "@/components/Ads/ToolAdModal";
+import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
+
 
 export default function CropTool({
   backHref = "/categories/image-tools",
@@ -54,6 +57,13 @@ export default function CropTool({
     goToMembership,
     closePaidModal,
   } = useImageCropper({ backHref, isPro: propIsPro });
+
+  const {
+  isAdOpen,
+  triggerDownloadWithAd,
+  handleAdComplete,
+  handleAdClose,
+} = useDownloadWithAd(isPro);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -366,7 +376,7 @@ export default function CropTool({
                 <button
                   type="button"
                   disabled={isDownloading}
-                  onClick={downloadFreeCrop}
+                  onClick={() => triggerDownloadWithAd(downloadFreeCrop)}
                   className="flex items-center justify-between gap-3 rounded-xl bg-teal-50/75 hover:bg-teal-100/80 dark:bg-teal-500/10 dark:hover:bg-teal-500/20 px-4 py-3 text-left transition cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -475,6 +485,17 @@ export default function CropTool({
           </div>
         </div>
       )}
+
+        <ToolAdModal
+        open={isAdOpen}
+        isPro={isPro}
+        title="Preparing Free Download"
+        subtitle="Skip ads anytime with Pro."
+        actionLabel="Download Now"
+        countdownSeconds={5}
+        onClose={handleAdClose}
+        onComplete={handleAdComplete}
+      />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Toolify | Fast & Smart Online Tools Workspace",
+    name: "Toolify",
     short_name: "Toolify",
     description:
       "Unlock a premium workspace of advanced online utilities, smart calculators, and precision tools.",

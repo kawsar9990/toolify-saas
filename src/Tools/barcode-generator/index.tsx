@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { useBarcodeGenerator } from "./BarcodeLogic";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
+import ToolAdModal from "@/components/Ads/ToolAdModal";
+import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
+
 
 export default function BarcodeTool({
   backHref = "/categories/device-tools",
@@ -42,6 +45,13 @@ export default function BarcodeTool({
     downloadFreeBarcode,
     downloadProBarcode,
   } = useBarcodeGenerator({ backHref, isPro: propIsPro });
+
+  const {
+  isAdOpen,
+  triggerDownloadWithAd,
+  handleAdComplete,
+  handleAdClose,
+} = useDownloadWithAd(isPro);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -212,7 +222,7 @@ export default function BarcodeTool({
          
                 <button
                   type="button"
-                  onClick={downloadFreeBarcode}
+                  onClick={() => triggerDownloadWithAd(downloadFreeBarcode)}
                   disabled={isDownloading}
                   className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-left bg-teal-50/80 hover:bg-teal-100/80 dark:bg-teal-500/10 dark:hover:bg-teal-500/20 text-slate-800 dark:text-slate-100 transition cursor-pointer"
                 >
@@ -283,6 +293,16 @@ export default function BarcodeTool({
           </div>
         </div>
       </div>
+            <ToolAdModal
+              open={isAdOpen}
+              isPro={isPro}
+              title="Preparing Free Download"
+              subtitle="Skip ads anytime with Pro."
+              actionLabel="Download Now"
+              countdownSeconds={5}
+              onClose={handleAdClose}
+              onComplete={handleAdComplete}
+            />
     </div>
   );
 }

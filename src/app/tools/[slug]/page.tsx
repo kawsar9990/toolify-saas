@@ -7,6 +7,7 @@ import { loadToolComponent, loadToolMetadata } from "@/Tools";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 import ToolAccessGate from "@/components/tools/ToolAccessGate";
 import { getUserQuotaStatus } from "@/app/actions/quota";
+import ToolEnterAdGuard from "@/components/Ads/ToolEnterAdGuard";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -52,6 +53,7 @@ async function ToolRenderer({ params }: ToolPageProps) {
   return (
     <div data-hide-shell="true">
       <ToolAccessGate slug={slug} isPro={isPro} backHref={backHref}>
+        <ToolEnterAdGuard slug={slug} isPro={isPro} />
         <ToolComponent backHref={backHref} />
       </ToolAccessGate>
     </div>

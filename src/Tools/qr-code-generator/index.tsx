@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 import { useQrCodeGenerator } from "./useQrCodeGenerator";
+import ToolAdModal from "@/components/Ads/ToolAdModal";
+import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
+
 
 export default function QrCodeGeneratorTool({
   backHref = "/categories/qr-scanner",
@@ -39,6 +42,13 @@ export default function QrCodeGeneratorTool({
     downloadFreeQr,
     downloadProQr,
   } = useQrCodeGenerator({ backHref, isPro: propIsPro });
+
+  const {
+  isAdOpen,
+  triggerDownloadWithAd,
+  handleAdComplete,
+  handleAdClose,
+} = useDownloadWithAd(isPro);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -189,7 +199,7 @@ export default function QrCodeGeneratorTool({
                 <button
                   type="button"
                   disabled={isDownloading}
-                  onClick={downloadFreeQr}
+                  onClick={() => triggerDownloadWithAd(downloadFreeQr)}
                   className="flex items-center justify-between rounded-xl bg-white hover:bg-emerald-50/70 dark:bg-slate-900 dark:hover:bg-slate-800/90 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-left transition cursor-pointer"
                 >
                   <div>
@@ -240,9 +250,20 @@ export default function QrCodeGeneratorTool({
                 </button>
               </div>
             )}
+           </div>
           </div>
-        </div>
-      </div>
+         </div>
+
+            <ToolAdModal
+              open={isAdOpen}
+              isPro={isPro}
+              title="Preparing Free Download"
+              subtitle="Skip ads anytime with Pro."
+              actionLabel="Download Now"
+              countdownSeconds={5}
+              onClose={handleAdClose}
+              onComplete={handleAdComplete}
+            />
     </div>
   );
 }
