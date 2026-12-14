@@ -7,6 +7,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { SwalProvider } from "@/context/SwalContext";
 import CookieConsent from "@/components/Popup/CookieConsent";
 import { PwaRegister } from "@/components/PWA/PwaRegister";
+import ThemeColorSync from "@/components/layout/ThemeColorSync";
 import i18n from "@/lib/i18n";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <SwalProvider>
           <PwaRegister />
           <CookieConsent privacyUrl="/privacy-policy"/>
+          <ThemeColorSync />
           {children}
           <ToastProvider />
           </SwalProvider> 
