@@ -21,7 +21,6 @@ const hindSiliguri = Hind_Siliguri({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toolify-saas.netlify.app"),
-  manifest: "/manifest.json",
   title: {
     default: "Toolify | Fast & Smart Online Tools Workspace",
     template: "%s | Toolify",
@@ -31,6 +30,12 @@ export const metadata: Metadata = {
   keywords: [
     "online tools",
     "free web utilities",
+    "toolify kawsar",
+    "toolify web",
+    "toolify-website",
+    "kawsar toolify",
+    "toolify-saas",
+    "toolfy-saas.netlify.app",
     "smart calculators",
     "toolify",
     "tool",
@@ -58,7 +63,7 @@ export const metadata: Metadata = {
 
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "Toolify",
   },
 
@@ -87,8 +92,13 @@ export const metadata: Metadata = {
   },
 
   icons: {
-  icon: "/favicon.ico",
-  apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 
   robots: {
