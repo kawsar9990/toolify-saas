@@ -213,6 +213,44 @@ export const ALL_TOOLS: ToolItemData[] = [
       "bg-indigo-50 hover:bg-indigo-100/90 border border-indigo-200/80 text-indigo-950 shadow-sm hover:shadow-md dark:bg-indigo-950/45 dark:hover:bg-indigo-950/65 dark:border-indigo-800/60 dark:text-indigo-100",
   },
 
+  {
+    slug: "image-to-pdf",
+    categorySlug: "pdf-document",
+    title: {
+      en: "Image to PDF",
+      bn: "ইমেজ থেকে পিডিএফ",
+    },
+    description: {
+      en: "Combine images into crisp A4 PDF pages right in your browser.",
+      bn: "ব্রাউজারেই ইমেজগুলো একত্র করে পরিষ্কার এ৪ পিডিএফ পেজে রূপান্তর করুন।",
+    },
+    badge: "pro",
+    icon: "FilePlus2",
+   iconColorClass: "text-emerald-700 dark:text-emerald-300",
+   iconWrapClass: "bg-emerald-200/90 dark:bg-emerald-500/25",
+   cardClass:
+    "bg-emerald-50 hover:bg-emerald-100/90 border border-emerald-200/80 text-emerald-950 shadow-sm hover:shadow-md dark:bg-emerald-950/45 dark:hover:bg-emerald-950/65 dark:border-emerald-800/60 dark:text-emerald-100",
+ },
+
+{
+    slug: "tasbih-counter",
+    categorySlug: "religious",
+    title: {
+      en: "Tasbih Counter",
+      bn: "তাসবিহ কাউন্টার",
+    },
+    description: {
+      en: "Count SubhanAllah, Alhamdulillah, Allahu Akbar, and custom dhikr with progress tracking.",
+      bn: "সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার ও অন্যান্য জিকির সহজে গণনা করুন।",
+    },
+    badge: "free",
+    icon: "MoonStar",
+    iconColorClass: "text-teal-700 dark:text-teal-300",
+    iconWrapClass: "bg-teal-200/90 dark:bg-teal-500/25",
+    cardClass:
+      "bg-teal-50 hover:bg-teal-100/90 border border-teal-200/80 text-teal-950 shadow-sm hover:shadow-md dark:bg-teal-950/45 dark:hover:bg-teal-950/65 dark:border-teal-800/60 dark:text-teal-100",
+  },
+
 ];
 
 export function getToolsByCategory(categorySlug: string): ToolItemData[] {

@@ -113,7 +113,11 @@ return (
   >
     {open ? <X size={18} /> : <Menu size={18} />}
   </button>
-  <HeaderAuthControls slot="mobile-top" onNavigate={() => setOpen(false)} />
+  <HeaderAuthControls 
+  slot="mobile-top" 
+  onNavigate={() => setOpen(false)}  
+  onDropdownOpen={() => setOpen(false)}
+  forceClose={open}/>
 </div>
 </div>
 </header>
@@ -219,7 +223,7 @@ return (
 </AnimatePresence>
 
 
-    <nav className="app-shell-header fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
+<nav className="app-shell-header fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95 md:hidden">
  <ul className="grid grid-cols-3">
    {(
      [

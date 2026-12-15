@@ -19,10 +19,17 @@ import type { HeaderAuthControlsProps } from "@/types/profile/header-auth.types"
 
 const NS = "headerauth";
 
+type ExtendedHeaderAuthProps = HeaderAuthControlsProps & {
+  onDropdownOpen?: () => void;
+  forceClose?: boolean;
+};
+
 export default function HeaderAuthControls({
   slot,
   onNavigate,
-}: HeaderAuthControlsProps) {
+  onDropdownOpen,
+  forceClose,
+}: ExtendedHeaderAuthProps) {
   const { text } = useAppTranslation(NS);
   const authText = FALLBACK_HEADER_AUTH.headerAuth;
 
@@ -33,6 +40,24 @@ export default function HeaderAuthControls({
   const [loggingOut, setLoggingOut] = useState(false);
   const [failedAvatarKey, setFailedAvatarKey] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!forceClose) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      setDropdownOpen(false);
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [forceClose]);
+
+  const toggleDropdown = () => {
+    const next = !dropdownOpen;
+    setDropdownOpen(next);
+    if (next) {
+      onDropdownOpen?.();
+    }
+  };
 
   const myAccountLabel = text("headerAuth.myAccount", authText.myAccount);
   const settingsLabel = text("headerAuth.settings", authText.settings);
@@ -119,7 +144,7 @@ export default function HeaderAuthControls({
 
     return (
       <div
-        className={`${positionClass} z-50 w-60 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#131a2b] dark:shadow-black/50`}
+        className={`${positionClass} z-[70] w-60 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#131a2b] dark:shadow-black/50`}
       >
         <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
           {renderAvatar("h-9 w-9", 17)}
@@ -252,7 +277,7 @@ export default function HeaderAuthControls({
       <div className="relative" ref={menuRef}>
         <button
           type="button"
-          onClick={() => setDropdownOpen((v) => !v)}
+          onClick={toggleDropdown}
           aria-label={myAccountLabel}
           className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-indigo-600 text-white shadow-md transition active:scale-95"
         >

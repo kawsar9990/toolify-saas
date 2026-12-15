@@ -5,3 +5,5 @@ allowBuilds:
 permissions:
   '@reduxjs/toolkit':
     skills: false
+  core-js:
+    build: false

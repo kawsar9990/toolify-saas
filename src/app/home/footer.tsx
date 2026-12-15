@@ -30,14 +30,6 @@ export default function AppShowcaseAndCta() {
     "showcase.description",
     FALLBACK_SHOWCASE.showcase.description
   );
-  const showcaseCtaLabel = text(
-    "showcase.ctaLabel",
-    FALLBACK_SHOWCASE.showcase.ctaLabel
-  );
-  const showcaseCtaHref = text(
-    "showcase.ctaHref",
-    FALLBACK_SHOWCASE.showcase.ctaHref
-  );
   const searchPlaceholder = text(
     "showcase.searchPlaceholder",
     FALLBACK_SHOWCASE.showcase.searchPlaceholder
@@ -51,26 +43,28 @@ export default function AppShowcaseAndCta() {
     "promoBanner.description",
     FALLBACK_SHOWCASE.promoBanner.description
   );
-  const promoCtaLabel = text(
+
+  const guestLabel = text(
     "promoBanner.ctaLabel",
-    FALLBACK_SHOWCASE.promoBanner.ctaLabel
+    FALLBACK_SHOWCASE.promoBanner.ctaLabel || "Create free account"
   );
-  const promoCtaHref = text(
+  const guestHref = text(
     "promoBanner.ctaHref",
-    FALLBACK_SHOWCASE.promoBanner.ctaHref
+    FALLBACK_SHOWCASE.promoBanner.ctaHref || "/signup"
   );
-  const promoAuthCtaLabel = text(
+
+  const authLabel = text(
     "promoBanner.authenticatedCtaLabel",
-    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaLabel
+    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaLabel || "All Tools"
   );
-  const promoAuthCtaHref = text(
+  const authHref = text(
     "promoBanner.authenticatedCtaHref",
-    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaHref
+    FALLBACK_SHOWCASE.promoBanner.authenticatedCtaHref || "/all-tools"
   );
 
   const isAuthenticated = !loading && Boolean(user);
-  const activePromoLabel = isAuthenticated ? promoAuthCtaLabel : promoCtaLabel;
-  const activePromoHref = isAuthenticated ? promoAuthCtaHref : promoCtaHref;
+  const activeCtaLabel = isAuthenticated ? authLabel : guestLabel;
+  const activeCtaHref = isAuthenticated ? authHref : guestHref;
 
   return (
     <section className="w-full py-12 sm:py-16">
@@ -88,10 +82,10 @@ export default function AppShowcaseAndCta() {
 
               <div className="mt-7">
                 <Link
-                  href={showcaseCtaHref || activePromoHref}
+                  href={activeCtaHref}
                   className="inline-flex items-center justify-center rounded-xl bg-zinc-950 px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 sm:text-sm"
                 >
-                  {showcaseCtaLabel || activePromoLabel}
+                  {activeCtaLabel}
                 </Link>
               </div>
             </div>
@@ -149,10 +143,10 @@ export default function AppShowcaseAndCta() {
             </div>
 
             <Link
-              href={activePromoHref}
+              href={activeCtaHref}
               className="inline-flex shrink-0 items-center justify-center rounded-xl bg-zinc-950 px-6 py-3.5 text-xs font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99] sm:text-sm"
             >
-              {activePromoLabel}
+              {activeCtaLabel}
             </Link>
           </div>
         </div>
