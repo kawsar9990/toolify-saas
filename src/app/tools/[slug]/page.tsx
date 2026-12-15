@@ -52,9 +52,15 @@ async function ToolRenderer({ params }: ToolPageProps) {
 
   return (
     <div data-hide-shell="true">
-      <ToolAccessGate slug={slug} isPro={isPro} backHref={backHref}>
-        <ToolEnterAdGuard slug={slug} isPro={isPro} />
-        <ToolComponent backHref={backHref} />
+      <ToolAccessGate
+        slug={slug}
+        isPro={isPro}
+        authenticated={quotaStatus.authenticated}
+        usedSeconds={quotaStatus.usedSeconds}
+        backHref={backHref}
+      >   
+      <ToolEnterAdGuard slug={slug} isPro={isPro} />
+        <ToolComponent backHref={backHref} isPro={isPro} />
       </ToolAccessGate>
     </div>
   );

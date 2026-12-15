@@ -2,14 +2,11 @@
 
 import React, {
   useCallback,
-  useEffect,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/context/AuthContext";
-import { getUserQuotaStatus } from "@/app/actions/quota";
 
 const subscribeToMount = () => () => {};
 const getClientMountSnapshot = () => true;
@@ -108,46 +105,10 @@ export function useImageCropper(
       ? { backHref: optionsOrBackHref }
       : optionsOrBackHref;
 
-  const backHref = options.backHref ?? "/categories/image-tools";
-  const propIsPro = options.isPro ?? false;
-
-  const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
-  const [syncedProStatus, setSyncedProStatus] = useState<{
-    user: typeof user;
-    isPro: boolean;
-  } | null>(null);
-
-  useEffect(() => {
-    let active = true;
-
-    async function syncProStatus() {
-      if (authLoading) return;
-
-      if (!user) return;
-
-      try {
-        const status = await getUserQuotaStatus();
-        if (active) {
-          setSyncedProStatus({ user, isPro: Boolean(status.isPro) });
-        }
-      } catch {
-      }
-    }
-
-    syncProStatus();
-    return () => {
-      active = false;
-    };
-  }, [user, authLoading, propIsPro]);
-
-  const isPro = authLoading
-    ? propIsPro
-    : !user
-      ? false
-      : syncedProStatus?.user === user
-        ? syncedProStatus.isPro
-        : propIsPro;
+    const backHref = options.backHref ?? "/categories/image-tools";
+    const propIsPro = options.isPro ?? false;
+    const router = useRouter();
+    const isPro = propIsPro;
 
   const mounted = useSyncExternalStore(
     subscribeToMount,

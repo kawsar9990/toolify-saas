@@ -2,14 +2,11 @@
 
 import React, {
   useCallback,
-  useEffect,
   useMemo,
   useState,
   useSyncExternalStore,
 } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/context/AuthContext";
-import { getUserQuotaStatus } from "@/app/actions/quota";
 
 const subscribeToMount = () => () => {};
 const getClientMountSnapshot = () => true;
@@ -128,38 +125,9 @@ export function useBarcodeGenerator(
 
   const backHref = options.backHref ?? "/categories/qr-scanner";
   const propIsPro = options.isPro ?? false;
-
   const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
-  const [liveIsPro, setLiveIsPro] = useState<boolean>(propIsPro);
-
-  useEffect(() => {
-    let active = true;
-
-    async function syncProStatus() {
-      if (authLoading) return;
-
-      if (!user) {
-        if (active) setLiveIsPro(false);
-        return;
-      }
-
-      try {
-        const status = await getUserQuotaStatus();
-        if (active) {
-          setLiveIsPro(Boolean(status.isPro));
-        }
-      } catch {
-      }
-    }
-
-    syncProStatus();
-    return () => {
-      active = false;
-    };
-  }, [user, authLoading, propIsPro]);
-
-  const isPro = liveIsPro;
+  const isPro = propIsPro;
+ 
 
   const mounted = useSyncExternalStore(
     subscribeToMount,

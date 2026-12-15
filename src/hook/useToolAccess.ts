@@ -41,7 +41,7 @@ export function useToolAccess({
 }: UseToolAccessOptions): UseToolAccessResult {
   const rule = useMemo(() => getToolAccessRule(slug), [slug]);
   const normalizedUsedSeconds = Math.max(0, Math.floor(usedSeconds));
-  const syncKey = `${slug}:${authenticated}:${normalizedUsedSeconds}`;
+  const syncKey = `${slug}:${authenticated}`;
 
   const [usage, setUsage] = useState({
     syncKey,
@@ -91,7 +91,7 @@ export function useToolAccess({
 
       setUsage({ syncKey, seconds: nextSeconds });
 
-      if (unsyncedRef.current >= 10 || nextSeconds >= FREE_QUOTA_SECONDS) {
+      if (unsyncedRef.current >= 30 || nextSeconds >= FREE_QUOTA_SECONDS) {
         const toSync = unsyncedRef.current;
         unsyncedRef.current = 0;
         syncFreeQuotaUsage(toSync).catch(() => {});

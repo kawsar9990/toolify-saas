@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Crown, Lock, LogIn, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { getUserQuotaStatus } from '@/app/actions/quota';
 import { useToolAccess, type UseToolAccessOptions } from '@/hook/useToolAccess';
 
 export interface ToolAccessGateProps extends UseToolAccessOptions {
@@ -23,55 +22,15 @@ export default function ToolAccessGate({
 }: ToolAccessGateProps) {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-
-  const [liveAuthenticated, setLiveAuthenticated] = useState<boolean>(authenticated);
-  const [liveIsPro, setLiveIsPro] = useState<boolean>(isPro);
-  const [liveUsedSeconds, setLiveUsedSeconds] = useState<number>(usedSeconds);
-
-  useEffect(() => {
-    let active = true;
-
-    async function refreshFromSupabase() {
-      if (authLoading) return;
-
-      if (!user) {
-        if (active) {
-          setLiveAuthenticated(false);
-          setLiveIsPro(false);
-        }
-        return;
-      }
-
-      if (active) {
-        setLiveAuthenticated(true);
-      }
-
-      try {
-        const status = await getUserQuotaStatus();
-        if (!active) return;
-
-        setLiveAuthenticated(Boolean(status.authenticated || user));
-        setLiveIsPro(Boolean(status.isPro));
-        setLiveUsedSeconds(Math.max(0, Math.floor(status.usedSeconds ?? 0)));
-      } catch {
-      }
-    }
-
-    refreshFromSupabase();
-    return () => {
-      active = false;
-    };
-  }, [user, authLoading, slug]);
-
-  const effectiveAuthenticated = Boolean(user) || liveAuthenticated;
+  const effectiveAuthenticated = authenticated || Boolean(user);
 
   const access = useToolAccess({
-    slug,
-    authenticated: effectiveAuthenticated,
-    isPro: liveIsPro,
-    usedSeconds: liveUsedSeconds,
-    onRequireUpgrade,
-  });
+  slug,
+  authenticated: effectiveAuthenticated,
+  isPro,
+  usedSeconds,
+  onRequireUpgrade,
+});
 
   const handleCancelBack = useCallback(() => {
     if (typeof window !== 'undefined' && window.history.length > 1) {

@@ -88,17 +88,17 @@ export default function AppShowcaseAndCta() {
 
               <div className="mt-7">
                 <Link
-                  href={activePromoHref}
+                  href={showcaseCtaHref || activePromoHref}
                   className="inline-flex items-center justify-center rounded-xl bg-zinc-950 px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 sm:text-sm"
                 >
-                  {activePromoLabel}
+                  {showcaseCtaLabel || activePromoLabel}
                 </Link>
               </div>
             </div>
 
             <div className="flex justify-center lg:col-span-5">
               <div className="w-full max-w-[265px] rounded-[34px] border-[5px] border-zinc-950 bg-white p-3.5 shadow-xl shadow-zinc-950/5 dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-black/40">
-                <div className="rounded-xl bg-zinc-100 px-3.5 py-2 text-[11px] font-medium text-zinc-400 dark:bg-zinc-900 dark:text-zinc-500">
+                <div className="rounded-xl bg-zinc-100 px-3.5 py-2 text-[11px] font-medium text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
                   {searchPlaceholder}
                 </div>
 
@@ -111,7 +111,7 @@ export default function AppShowcaseAndCta() {
                       <span className="text-xs font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                         {tool.badge}
                       </span>
-                      <span className="mt-1.5 text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                      <span className="mt-1.5 text-[10px] font-medium text-zinc-600 dark:text-zinc-300">
                         {tool.label}
                       </span>
                     </div>
@@ -125,7 +125,7 @@ export default function AppShowcaseAndCta() {
                       className={`text-[10px] ${
                         tab.active
                           ? "font-bold text-zinc-950 dark:text-white"
-                          : "font-medium text-zinc-400 dark:text-zinc-500"
+                          : "font-medium text-zinc-600 dark:text-zinc-400"
                       }`}
                     >
                       {tab.label}

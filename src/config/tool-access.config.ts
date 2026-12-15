@@ -48,6 +48,55 @@ const TOOL_RULES: Record<string, ToolAccessRule> = {
     requiresLogin: true,
     paidDownload: true,
   },
+  'passport-photo-maker': {
+    slug: 'passport-photo-maker',
+    title: 'Passport Size Photo',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: true,
+  },
+  'wifi-qr-generator': {
+    slug: 'wifi-qr-generator',
+    title: 'WiFi QR Generator',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: true,
+  },
+  'typing-speed-test': {
+    slug: 'typing-speed-test',
+    title: 'Typing Speed',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: true,
+  },
+  'csv-to-json': {
+    slug: 'csv-to-json',
+    title: 'CSV to JSON',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: false,
+  },
+  'json-to-csv': {
+    slug: 'json-to-csv',
+    title: 'JSON to CSV',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: false,
+  },
+  'word-counter': {
+    slug: 'word-counter',
+    title: 'Word Counter',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: false,
+  },
+  'pdf-to-image': {
+    slug: 'pdf-to-image',
+    title: 'PDF to Image',
+    mode: 'free_quota',
+    requiresLogin: true,
+    paidDownload: false,
+  },
 };
 
 export function getToolAccessRule(slug: string): ToolAccessRule {

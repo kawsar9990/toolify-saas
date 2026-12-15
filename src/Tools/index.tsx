@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 export interface ToolComponentProps {
   backHref?: string;
+  isPro?: boolean;
 }
 
 function isValidSlug(slug: string): boolean {

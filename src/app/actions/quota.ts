@@ -164,20 +164,26 @@ export async function syncFreeQuotaUsage(secondsToAdd: number) {
     return { ok: false, remainingSeconds: 0 };
   }
 
-  const status = await getUserQuotaStatus();
-  if (status.isPro) {
-    return { ok: true, isPro: true, remainingSeconds: MAX_FREE_SECONDS };
-  }
+const admin = getAdminSupabase();
+const nowIso = new Date().toISOString();
 
-  const admin = getAdminSupabase();
-  const nowIso = new Date().toISOString();
+const { data: currentProfile } = await admin
+  .from('profiles')
+  .select(
+    'plan_tier, pro_expires_at, free_quota_window_start, free_quota_used_seconds'
+  )
+  .eq('id', user.id)
+  .single();
 
+const isProUser =
+  currentProfile?.plan_tier === 'pro' &&
+  (!currentProfile.pro_expires_at ||
+    new Date(currentProfile.pro_expires_at).getTime() > Date.now());
 
-  const { data: currentProfile } = await admin
-    .from('profiles')
-    .select('free_quota_window_start, free_quota_used_seconds')
-    .eq('id', user.id)
-    .single();
+if (isProUser) {
+  return { ok: true, isPro: true, remainingSeconds: MAX_FREE_SECONDS };
+}
+
 
   const windowStart =
     currentProfile?.free_quota_window_start &&
