@@ -91,14 +91,14 @@ function escapeCsvCell(val: unknown, delimiter: string): string {
 }
 
 export function useJsonToCsv(
-  optionsOrBackHref: UseJsonToCsvOptions | string = "/categories/daily-tools"
+  optionsOrBackHref: UseJsonToCsvOptions | string = "/categories/ai-coding"
 ) {
   const options: UseJsonToCsvOptions =
     typeof optionsOrBackHref === "string"
       ? { backHref: optionsOrBackHref }
       : optionsOrBackHref;
 
-  const backHref = options.backHref ?? "/categories/daily-tools";
+  const backHref = options.backHref ?? "/categories/ai-coding";
   const propIsPro = options.isPro ?? false;
   const router = useRouter();
   const isPro = propIsPro;

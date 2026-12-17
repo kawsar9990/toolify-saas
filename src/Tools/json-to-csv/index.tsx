@@ -15,7 +15,7 @@ import { useJsonToCsv } from "./JsonToCsvLogic";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 
 export default function JsonToCsvTool({
-  backHref = "/categories/daily-tools",
+  backHref = "/categories/ai-coding",
   isPro: propIsPro = false,
 }: {
   backHref?: string;

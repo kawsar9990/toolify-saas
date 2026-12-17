@@ -138,14 +138,14 @@ async function createProPassportBlob(dataUrl: string): Promise<Blob> {
 }
 
 export function usePassportPhoto(
-  optionsOrBackHref: UsePassportPhotoOptions | string = "/categories/image-tools"
+  optionsOrBackHref: UsePassportPhotoOptions | string = "/categories/image-design"
 ) {
   const options: UsePassportPhotoOptions =
     typeof optionsOrBackHref === "string"
       ? { backHref: optionsOrBackHref }
       : optionsOrBackHref;
 
-  const backHref = options.backHref ?? "/categories/image-tools";
+  const backHref = options.backHref ?? "/categories/image-design";
   const propIsPro = options.isPro ?? false;
 
   const router = useRouter();

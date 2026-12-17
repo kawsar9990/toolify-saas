@@ -282,7 +282,7 @@ export interface UseTypingTestOptions {
 }
 
 export function useTypingTest(
-  optionsOrBackHref: UseTypingTestOptions | string = "/categories/utility-tools"
+  optionsOrBackHref: UseTypingTestOptions | string = "/categories/productivity"
 ) {
   const options: UseTypingTestOptions =
     typeof optionsOrBackHref === "string"

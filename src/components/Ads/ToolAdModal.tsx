@@ -36,6 +36,20 @@ export default function ToolAdModal({
   useEffect(() => {
     if (!open || isPro) return;
 
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, [open, isPro]);
+
+  useEffect(() => {
+    if (!open || isPro) return;
+
     const timer = window.setInterval(() => {
       setCountdown((prev) => ({
         ...prev,

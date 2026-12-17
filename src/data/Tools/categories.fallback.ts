@@ -101,8 +101,8 @@ export const CATEGORY_CARDS_CONFIG: CategoryCardConfig[] = [
     iconWrapClass: "bg-white/20 text-white",
   },
   {
-    id: "video tool",
-    slug: "video tool",
+    id: "video-tool",
+    slug: "video-tool",
     icon: Video,
     titleKey: "items.video tool.title",
     fallbackTitle: {
@@ -177,7 +177,7 @@ export const CATEGORY_CARDS_CONFIG: CategoryCardConfig[] = [
     cardClass:
       "bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md shadow-emerald-600/20 dark:from-emerald-700 dark:to-teal-900",
     iconWrapClass: "bg-white/20 text-white",
-  },
+  }
 ];
 
 
@@ -199,7 +199,7 @@ export const FALLBACK_CATEGORIES_LOCALE: Record<
       "productivity": { title: "Productivity" },
       "daily-tools": { title: "Daily Tools" },
       "image-design": { title: "Image & Design" },
-      "video tool": { title: "Video Tools" },
+      "video-tool": { title: "Video Tools" },
       "pdf-document": { title: "PDF & Document" },
       "security-utilities": { title: "Security Utilities" },
       "ai-coding": { title: "AI & Coding" },
@@ -221,7 +221,7 @@ export const FALLBACK_CATEGORIES_LOCALE: Record<
       "productivity": { title: "প্রোডাক্টিভিটি" },
       "daily-tools": { title: "ডেইলি টুলস" },
       "image-design": { title: "ইমেজ ও ডিজাইন" },
-      "video tool": { title: "ভিডিও টুলস" },
+      "video-tool": { title: "ভিডিও টুলস" },
       "pdf-document": { title: "পিডিএফ ও ডকুমেন্ট" },
       "security-utilities": { title: "সিকিউরিটি ইউটিলিটি" },
       "ai-coding": { title: "এআই ও কোডিং" },

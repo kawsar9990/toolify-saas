@@ -79,14 +79,14 @@ function convertValue(raw: string, parseNumbers: boolean): string | number | boo
 }
 
 export function useCsvToJson(
-  optionsOrBackHref: UseCsvToJsonOptions | string = "/categories/daily-tools"
+  optionsOrBackHref: UseCsvToJsonOptions | string = "/categories/ai-coding"
 ) {
   const options: UseCsvToJsonOptions =
     typeof optionsOrBackHref === "string"
       ? { backHref: optionsOrBackHref }
       : optionsOrBackHref;
 
-  const backHref = options.backHref ?? "/categories/daily-tools";
+  const backHref = options.backHref ?? "/categories/ai-coding";
   const propIsPro = options.isPro ?? false;
   const router = useRouter();
   const isPro = propIsPro;

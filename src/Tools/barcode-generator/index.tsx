@@ -18,7 +18,7 @@ import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
 
 
 export default function BarcodeTool({
-  backHref = "/categories/device-tools",
+  backHref = "/categories/qr-scanner",
   isPro: propIsPro = false,
 }: {
   backHref?: string;

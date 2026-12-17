@@ -19,7 +19,7 @@ import ToolAdModal from "@/components/Ads/ToolAdModal";
 import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
 
 export default function PassportPhotoTool({
-  backHref = "/categories/image-tools",
+  backHref = "/categories/image-design",
   isPro: propIsPro = false,
 }: {
   backHref?: string;

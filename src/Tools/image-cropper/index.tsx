@@ -21,7 +21,7 @@ import { useDownloadWithAd } from "@/hook/useDownloadWithAd";
 
 
 export default function CropTool({
-  backHref = "/categories/image-tools",
+  backHref = "/categories/image-design",
   isPro: propIsPro = false,
 }: {
   backHref?: string;

@@ -98,14 +98,14 @@ async function createSharpProCropBlob(dataUrl: string): Promise<Blob> {
 }
 
 export function useImageCropper(
-  optionsOrBackHref: UseImageCropperOptions | string = "/categories/image-tools"
+  optionsOrBackHref: UseImageCropperOptions | string = "/categories/image-design"
 ) {
   const options: UseImageCropperOptions =
     typeof optionsOrBackHref === "string"
       ? { backHref: optionsOrBackHref }
       : optionsOrBackHref;
 
-    const backHref = options.backHref ?? "/categories/image-tools";
+    const backHref = options.backHref ?? "/categories/image-design";
     const propIsPro = options.isPro ?? false;
     const router = useRouter();
     const isPro = propIsPro;

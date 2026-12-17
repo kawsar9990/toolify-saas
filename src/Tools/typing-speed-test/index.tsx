@@ -13,7 +13,7 @@ import { useTypingTest, type DurationOptionSec } from "./TypingTestLogic";
 import ToolLoader from "@/components/Loading/ToolLoadingScreen";
 
 export default function TypingTestTool({
-  backHref = "/categories/utility-tools",
+  backHref = "/categories/productivity",
   isPro: propIsPro = false,
 }: {
   backHref?: string;

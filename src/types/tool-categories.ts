@@ -7,7 +7,7 @@ export type CategorySlug =
   | "productivity"
   | "daily-tools"
   | "image-design"
-  | "video tool"
+  | "video-tool"
   | "pdf-document"
   | "security-utilities"
   | "student-academic"
